@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="850.0" prefWidth="1220.0" style="-fx-background-color: #f0f4f8;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cts.javasimsfx.DashboardController">
+
+  <!-- TOP NAV BAR -->
+  <top>
+    <HBox alignment="CENTER_LEFT" prefHeight="55.0" style="-fx-background-color: #1e2a3a; -fx-padding: 0 20 0 20;">
+      <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;" text="Ontario High-School" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Button mnemonicParsing="false" onAction="#navDashboard" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 17 14 14 14; -fx-cursor: hand; -fx-border-color: transparent transparent white transparent; -fx-border-width: 0 0 3 0;" text="Dashboard" />
+      <Button mnemonicParsing="false" onAction="#navInventory" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" text="Inventory" />
+      <Button mnemonicParsing="false" onAction="#navReports" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" text="Reports" />
+      <Separator orientation="VERTICAL" style="-fx-padding: 0 15 0 15; -fx-opacity: 0.3;" />
+      <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 8 0 8;" text="Admin" />
+      <Button fx:id="btnLogout" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 5 5 5 5;" text="⏻" />
+      <Button fx:id="btnMaximize" mnemonicParsing="false" onAction="#toggleMaximize" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 14px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 5 5 5 5;" text="⛶" />
+    </HBox>
+  </top>
+
+  <!-- LEFT SIDEBAR -->
+  <left>
+    <VBox prefWidth="185.0" style="-fx-background-color: #1e2a3a;">
+      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #6b7a8d; -fx-padding: 20 15 8 15;" text="MANAGEMENT PORTAL" wrapText="true" />
+      <Button fx:id="btnSideDashboard" mnemonicParsing="false" onAction="#navDashboard" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: #2d3f55; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Dashboard" />
+      <Button mnemonicParsing="false" onAction="#navInventory" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Inventory" />
+      <Button mnemonicParsing="false" onAction="#navCategories" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Categories" />
+      <Button mnemonicParsing="false" onAction="#navLocations" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Locations" />
+      <Button mnemonicParsing="false" onAction="#navReports" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Reports" />
+      <Button mnemonicParsing="false" onAction="#navSuppliers" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Suppliers" />
+      <Button mnemonicParsing="false" onAction="#navSettings" prefHeight="42.0" prefWidth="185.0" style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" text="  Settings" />
+    </VBox>
+  </left>
+
+  <!-- MAIN CONTENT -->
+  <center>
+    <AnchorPane style="-fx-background-color: #f0f4f8;">
+
+      <ScrollPane fitToWidth="true" style="-fx-background: #f0f4f8; -fx-background-color: #f0f4f8; -fx-border-color: transparent;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+
+        <VBox spacing="20" style="-fx-padding: 28 28 80 28; -fx-background-color: #f0f4f8;">
+
+          <!-- WELCOME HEADER -->
+          <VBox spacing="4">
+            <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" text="Welcome back, Admin" />
+            <Label fx:id="lblStatus" style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d;" text="System status: All services operational. Inventory sync completed 4m ago." />
+          </VBox>
+
+          <!-- STAT CARDS -->
+          <HBox spacing="18">
+            <VBox onMouseClicked="#goToInventory" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;" HBox.hgrow="ALWAYS">
+              <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" text="TOTAL ITEMS" />
+              <HBox alignment="BASELINE_LEFT" spacing="8" style="-fx-padding: 6 0 0 0;">
+                <Label fx:id="lblTotalItems" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" text="47" />
+                <Label style="-fx-font-size: 13px; -fx-text-fill: #8a9ab0; -fx-padding: 0 0 8 0;" text="Unique SKU" />
+              </HBox>
+            </VBox>
+
+            <VBox onMouseClicked="#goToLowStock" style="-fx-background-color: white; -fx-padding: 20 20 20 16; -fx-border-color: #dde3ed #dde3ed #dde3ed #e67e22; -fx-border-width: 1 1 1 4; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;" HBox.hgrow="ALWAYS">
+              <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" text="LOW STOCK ITEMS" />
+              <HBox alignment="BASELINE_LEFT" spacing="8" style="-fx-padding: 6 0 0 0;">
+                <Label fx:id="lblLowStockCount" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #e67e22;" text="3" />
+                <Label style="-fx-font-size: 13px; -fx-text-fill: #8a9ab0; -fx-padding: 0 0 8 0;" text="Requires Action" />
+              </HBox>
+            </VBox>
+
+            <VBox onMouseClicked="#goToCategories" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;" HBox.hgrow="ALWAYS">
+              <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" text="TOTAL CATEGORIES" />
+              <HBox alignment="BASELINE_LEFT" spacing="8" style="-fx-padding: 6 0 0 0;">
+                <Label fx:id="lblTotalCategories" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" text="6" />
+                <Label style="-fx-font-size: 13px; -fx-text-fill: #8a9ab0; -fx-padding: 0 0 8 0;" text="Departments" />
+              </HBox>
+            </VBox>
+          </HBox>
+
+          <!-- LOW STOCK ALERTS + RECENTLY ADDED -->
+          <HBox spacing="18">
+
+            <!-- Low Stock Alerts -->
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6;" HBox.hgrow="ALWAYS">
+              <HBox alignment="CENTER_LEFT">
+                <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" text="Low Stock Alerts" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label style="-fx-font-size: 18px; -fx-text-fill: #e74c3c;" text="⚠" />
+              </HBox>
+
+              <VBox fx:id="vboxLowStockRows" />
+
+              <Region VBox.vgrow="ALWAYS" />
+              <Button mnemonicParsing="false" onAction="#viewAllAlerts" style="-fx-background-color: transparent; -fx-text-fill: #2980b9; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 10 0 0 0;" text="VIEW ALL ALERTS  ›" />
+            </VBox>
+
+            <!-- Recently Added -->
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6;" HBox.hgrow="ALWAYS">
+              <HBox alignment="CENTER_LEFT">
+                <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" text="Recently Added" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label style="-fx-font-size: 16px; -fx-text-fill: #8a9ab0;" text="🕐" />
+              </HBox>
+
+              <VBox fx:id="vboxRecentlyAddedRows" />
+
+              <Region VBox.vgrow="ALWAYS" />
+              <Button mnemonicParsing="false" onAction="#viewAuditLog" style="-fx-background-color: transparent; -fx-text-fill: #2980b9; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 10 0 0 0;" text="ACCESS FULL AUDIT LOG  ›" />
+            </VBox>
+          </HBox>
+
+          <!-- INVENTORY HEALTH + NEXT AUDIT -->
+          <HBox spacing="18">
+
+            <!-- Inventory Health Card -->
+            <VBox style="-fx-background-color: #2c3e5a; -fx-padding: 28; -fx-background-radius: 6;" HBox.hgrow="ALWAYS">
+              <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;" text="Inventory Health: 94%" />
+              <Label style="-fx-font-size: 13px; -fx-text-fill: #aab4c4; -fx-padding: 10 0 20 0;" text="Stock levels are currently balanced across 5 of 6 departments. Recommended restock for Mathematics Dept by Friday." wrapText="true" />
+              <Button mnemonicParsing="false" onAction="#generateReport" prefHeight="38.0" prefWidth="180.0" style="-fx-background-color: #1e2a3a; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand; -fx-border-color: transparent;" text="Generate PDF Report" />
+            </VBox>
+
+            <!-- Next Scheduled Audit Card -->
+            <VBox alignment="CENTER" spacing="8" style="-fx-background-color: #dce8f5; -fx-padding: 28; -fx-background-radius: 6; -fx-min-width: 220;">
+              <Label style="-fx-font-size: 28px; -fx-text-fill: #2c3e5a;" text="🕐" />
+              <Label style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" text="Next Scheduled Audit" />
+              <Label style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" text="Nov 01" />
+              <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" text="FALL SEMESTER REVIEW" />
+            </VBox>
+          </HBox>
+
+        </VBox>
+      </ScrollPane>
+
+      <!-- Floating Action Button -->
+      <Button mnemonicParsing="false" prefHeight="52.0" prefWidth="52.0" style="-fx-background-color: #1e2a3a; -fx-text-fill: white; -fx-font-size: 22px; -fx-background-radius: 26; -fx-cursor: hand; -fx-border-color: transparent;" text="+" AnchorPane.bottomAnchor="24.0" AnchorPane.rightAnchor="24.0" />
+
+    </AnchorPane>
+  </center>
+
+</BorderPane>

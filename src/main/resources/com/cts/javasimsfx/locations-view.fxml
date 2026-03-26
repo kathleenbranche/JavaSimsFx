@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="850.0" prefWidth="1220.0"
+            style="-fx-background-color: #f0f4f8;"
+            xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cts.javasimsfx.LocationsController">
+
+  <!-- TOP NAV BAR -->
+  <top>
+    <HBox alignment="CENTER_LEFT" prefHeight="55.0"
+          style="-fx-background-color: #1e2a3a; -fx-padding: 0 20 0 20;">
+      <Label text="Ontario Virtual High-School"
+             style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Button text="Dashboard" mnemonicParsing="false" onAction="#navDashboard"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="Inventory" mnemonicParsing="false" onAction="#navInventory"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="Reports" mnemonicParsing="false" onAction="#navReports"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Separator orientation="VERTICAL" style="-fx-padding: 0 15 0 15; -fx-opacity: 0.3;" />
+      <Label text="Admin"
+             style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 8 0 8;" />
+      <Button mnemonicParsing="false" onAction="#logout" text="&#x23FB;"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 5 5 5 5;" />
+    </HBox>
+  </top>
+
+  <!-- LEFT SIDEBAR — Locations highlighted -->
+  <left>
+    <VBox prefWidth="185.0" style="-fx-background-color: #1e2a3a;">
+      <Label text="MANAGEMENT PORTAL"
+             style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #6b7a8d; -fx-padding: 20 15 8 15;"
+             wrapText="true" />
+      <Button text="  Dashboard" mnemonicParsing="false" onAction="#navDashboard"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="  Inventory" mnemonicParsing="false" onAction="#navInventory"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="  Categories" mnemonicParsing="false" onAction="#navCategories"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="  Locations" mnemonicParsing="false" onAction="#navLocations"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: #2d3f55; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="  Reports" mnemonicParsing="false" onAction="#navReports"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="  Suppliers" mnemonicParsing="false" onAction="#navSuppliers"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+      <Button text="  Settings" mnemonicParsing="false" onAction="#navSettings"
+              prefWidth="185.0" prefHeight="42.0"
+              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
+    </VBox>
+  </left>
+
+  <!-- MAIN CONTENT -->
+  <center>
+    <ScrollPane fitToWidth="true"
+                style="-fx-background-color: #f8fafc; -fx-background: #f8fafc; -fx-border-color: transparent;">
+      <VBox spacing="20" style="-fx-padding: 28 28 28 28; -fx-background-color: #f8fafc;">
+
+        <!-- Page Title -->
+        <HBox alignment="BASELINE_LEFT" spacing="10">
+          <Label text="Location Management"
+                 style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
+          <Label text="School Inventory Management System \u2014 Locations"
+                 style="-fx-font-size: 13px; -fx-text-fill: #8a9ab0; -fx-font-style: italic;" />
+        </HBox>
+
+        <!-- ASSET ASSIGNMENT CARD -->
+        <VBox style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 20 24 20 24;">
+          <HBox spacing="20" alignment="BOTTOM_LEFT">
+
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+              <Label text="Select Item"
+                     style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
+              <ComboBox fx:id="cmbSelectItem" maxWidth="1.7976931348623157E308" prefHeight="42.0"
+                        style="-fx-background-color: #f0f4f8; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
+            </VBox>
+
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+              <Label text="Target Location"
+                     style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
+              <ComboBox fx:id="cmbTargetLocation" maxWidth="1.7976931348623157E308" prefHeight="42.0"
+                        style="-fx-background-color: #f0f4f8; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
+            </VBox>
+
+            <Button text="&#x1F4CD;  Assign Asset" mnemonicParsing="false" onAction="#assignAsset"
+                    prefHeight="42.0"
+                    style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-border-color: transparent; -fx-padding: 0 24 0 24; -fx-cursor: hand;" />
+          </HBox>
+        </VBox>
+
+        <!-- ITEMS BY LOCATION CARD -->
+        <VBox spacing="0"
+              style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;">
+
+          <!-- Section header -->
+          <HBox alignment="CENTER_LEFT"
+                style="-fx-padding: 16 20 16 20; -fx-border-color: transparent transparent #dde3ed transparent; -fx-border-width: 0 0 1 0;">
+            <Label text="Items by Location"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button text="&#x2261;" mnemonicParsing="false"
+                    style="-fx-background-color: transparent; -fx-text-fill: #8a9ab0; -fx-font-size: 18px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 0 6 0 6;" />
+            <Button text="&#x2193;" mnemonicParsing="false"
+                    style="-fx-background-color: transparent; -fx-text-fill: #8a9ab0; -fx-font-size: 18px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 0 6 0 6;" />
+          </HBox>
+
+          <!-- Column header + dynamic rows are both injected by controller to guarantee alignment -->
+          <VBox fx:id="vboxTable" spacing="0" />
+
+        </VBox>
+
+        <!-- BOTTOM SITE CARDS -->
+        <HBox spacing="16">
+
+          <!-- Primary Site card -->
+          <StackPane HBox.hgrow="ALWAYS" prefHeight="130.0"
+                     style="-fx-background-color: linear-gradient(to bottom right, #2c4a6e, #3d5a80); -fx-background-radius: 8;">
+            <VBox alignment="BOTTOM_LEFT" style="-fx-padding: 16 16 16 16;" StackPane.alignment="BOTTOM_LEFT">
+              <Label text="PRIMARY SITE"
+                     style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white;" />
+            </VBox>
+          </StackPane>
+
+          <!-- Auxiliary card -->
+          <StackPane HBox.hgrow="ALWAYS" prefHeight="130.0"
+                     style="-fx-background-color: linear-gradient(to bottom right, #8b6a1e, #a07828); -fx-background-radius: 8;">
+            <VBox alignment="BOTTOM_LEFT" style="-fx-padding: 16 16 16 16;" StackPane.alignment="BOTTOM_LEFT">
+              <Label text="AUXILIARY"
+                     style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: white;" />
+            </VBox>
+          </StackPane>
+
+          <!-- Stats card -->
+          <VBox spacing="4" HBox.hgrow="ALWAYS" prefHeight="130.0" alignment="BOTTOM_LEFT"
+                style="-fx-background-color: #1e2a3a; -fx-background-radius: 8; -fx-padding: 16 20 16 20;">
+            <Label text="&#x25A3;"
+                   style="-fx-font-size: 22px; -fx-text-fill: #aab4c4;" />
+            <Label fx:id="lblTotalLocations" text="0"
+                   style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;" />
+            <Label text="TOTAL ACTIVE LOCATIONS"
+                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #aab4c4;" />
+          </VBox>
+
+        </HBox>
+
+      </VBox>
+    </ScrollPane>
+  </center>
+
+</BorderPane>

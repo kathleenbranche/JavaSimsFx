@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane prefHeight="864.0" prefWidth="1177.0" style="-fx-background-color: #e8ecf1;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cts.javasimsfx.LoginController">
+
+  <VBox alignment="TOP_CENTER" maxWidth="486.0" prefHeight="750.0" prefWidth="486.0" style="-fx-background-color: white; -fx-padding: 44 40 0 40;">
+
+    <!-- Institution Icon -->
+    <StackPane maxWidth="58.0" prefHeight="58.0" prefWidth="58.0" style="-fx-background-color: #1e3a5f; -fx-background-radius: 12;">
+      <ImageView fitHeight="108.0" fitWidth="126.0" pickOnBounds="true" preserveRatio="true">
+        <Image url="@../../../img/imgDemoLogo.png" />
+      </ImageView>
+    </StackPane>
+
+    <!-- Title -->
+    <Label alignment="CENTER" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1e3a5f; -fx-padding: 16 0 4 0; -fx-text-alignment: CENTER;" text="SCHOOL INVENTORY MANAGEMENT SYSTEM" textAlignment="CENTER" wrapText="true" />
+
+    <!-- Subtitle -->
+    <Label style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d; -fx-padding: 2 0 30 0;" text="Sign in to continue" />
+
+    <!-- USERNAME -->
+    <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 0 0 6 0;" text="USERNAME" />
+    <TextField fx:id="tBoxUsername" prefHeight="44.0" promptText="Enter your ID" style="-fx-background-color: #e8ecf1; -fx-border-color: transparent; -fx-background-radius: 4; -fx-font-size: 13px; -fx-text-fill: #2c3e50;" />
+
+    <!-- PASSWORD -->
+    <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 16 0 6 0;" text="PASSWORD" />
+    <PasswordField fx:id="tBoxPassword" prefHeight="44.0" style="-fx-background-color: #e8ecf1; -fx-border-color: transparent; -fx-background-radius: 4; -fx-font-size: 13px;" />
+    <TextField fx:id="tBoxPasswordVisible" managed="false" prefHeight="44.0" style="-fx-background-color: #e8ecf1; -fx-border-color: transparent; -fx-background-radius: 4; -fx-font-size: 13px; -fx-text-fill: #2c3e50;" visible="false" />
+
+    <!-- ROLE -->
+    <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 16 0 6 0;" text="ROLE" />
+    <ComboBox fx:id="cBoxRole" maxWidth="Infinity" prefHeight="44.0" promptText="Select your role" style="-fx-background-color: #e8ecf1; -fx-border-color: transparent; -fx-background-radius: 4; -fx-font-size: 13px;" />
+
+    <!-- Show password + Forgot ID -->
+    <HBox alignment="CENTER_LEFT" style="-fx-padding: 10 0 18 0;">
+      <CheckBox fx:id="chkShowPassword" onAction="#togglePassword" style="-fx-font-size: 12px; -fx-text-fill: #5a6a7a;" text="Show password" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Hyperlink focusTraversable="false" onAction="#forgotId" style="-fx-font-size: 12px; -fx-text-fill: #2980b9; -fx-border-color: transparent; -fx-padding: 0;" text="Forgot ID?" />
+    </HBox>
+
+    <!-- Error / Status Label -->
+    <Label fx:id="lblWrongLogin" alignment="CENTER" maxWidth="300.0" style="-fx-font-size: 12px; -fx-text-fill: red; -fx-padding: 0 0 8 0;" wrapText="true" />
+
+    <!-- LOGIN Button -->
+    <Button fx:id="btnLogin" maxWidth="Infinity" mnemonicParsing="false" onAction="#userLogin" prefHeight="44.0" style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand; -fx-border-color: transparent;" text="LOGIN" />
+
+    <!-- Register link -->
+    <HBox alignment="CENTER" style="-fx-padding: 20 0 16 0;">
+      <Label style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d;" text="Don't have an account?  " />
+      <Hyperlink fx:id="lblRegister" focusTraversable="false" onAction="#registerUser" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #2980b9; -fx-border-color: transparent; -fx-padding: 0;" text="Register" />
+    </HBox>
+    <ImageView fitHeight="159.0" fitWidth="299.0" pickOnBounds="true" preserveRatio="false" style="-fx-opacity: 0.35;">
+      <Image url="@../../../img/imgLogin.png" />
+    </ImageView>
+
+    <!-- Library Image pushed to bottom -->
+    <Region VBox.vgrow="ALWAYS" />
+
+  </VBox>
+
+</StackPane>
