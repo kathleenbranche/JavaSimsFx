@@ -15,5 +15,5 @@ module com.cts.javasimsfx {
 
 
     opens com.cts.javasimsfx to javafx.fxml;
-    exports com.cts.javasimsfx;
+     exports com.cts.javasimsfx;
 }

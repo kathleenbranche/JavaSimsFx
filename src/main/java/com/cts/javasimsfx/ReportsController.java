@@ -1,355 +1,534 @@
 package com.cts.javasimsfx;
 
-import javafx.event.ActionEvent;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 
+import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.net.URL;
-import java.util.*;
-import java.util.stream.Collectors;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Optional;
+import java.util.ResourceBundle;
 
 public class ReportsController implements Initializable {
 
-    // Column widths — Low Stock & Damaged tables
-    private static final double RC_CATEGORY = 180;
-    private static final double RC_QUANTITY = 130;
-    private static final double RC_LOCATION = 200;
-    private static final double RC_STATUS   = 130;
+    @FXML
+    private Button tabLowStock;
 
-    // Column widths — Inventory by Category table
-    private static final double CC_CATEGORY  = 220;
-    private static final double CC_ITEMS     = 130;
-    private static final double CC_QTY       = 130;
-    private static final double CC_LOWSTOCK  = 160;
+    @FXML
+    private Button tabDamagedItems;
 
-    private enum Tab { LOW_STOCK, DAMAGED, CATEGORY }
-    private Tab activeTab = Tab.LOW_STOCK;
+    @FXML
+    private Button tabInventoryByCategory;
 
-    @FXML private Button btnTabLowStock;
-    @FXML private Button btnTabDamaged;
-    @FXML private Button btnTabCategory;
-    @FXML private HBox   hboxAlert;
-    @FXML private Label  lblAlertText;
-    @FXML private VBox   vboxContent;
-    @FXML private HBox   hboxChart;
+    @FXML
+    private Label lowStockBannerLabel;
+
+    @FXML
+    private HBox lowStockBanner;
+
+    @FXML
+    private VBox lowStockSection;
+
+    @FXML
+    private VBox damagedSection;
+
+    @FXML
+    private VBox categorySection;
+
+    @FXML
+    private TableView<ObservableList<String>> lowStockTable;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colLsItemName;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colLsCategory;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colLsQuantity;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colLsThreshold;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colLsSupplier;
+
+    @FXML
+    private TableView<ObservableList<String>> damagedTable;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colDmItemName;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colDmCategory;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colDmLocation;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colDmCondition;
+
+    @FXML
+    private TableColumn<ObservableList<String>, String> colDmSupplier;
+
+    @FXML
+    private VBox categoryBarsContainer;
+
+    @FXML
+    private VBox categoryMiniContainer;
+
+    @FXML
+    private Label damagedCountLabel;
+
+    @FXML
+    private Label damagedDescLabel;
+
+    @FXML
+    private Label totalAssetsLabel;
+
+    @FXML
+    private Label netValuationLabel;
+
+    @FXML
+    private Label itemsAtRiskLabel;
+
+    @FXML
+    private Label totalSuppliersLabel;
+
+    @FXML
+    private Label currentUserLabel;
+
+    @FXML
+    private Button exportCsvBtn;
+
+    private String activeTab = "lowStock";
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        updateTabLabels();
-        showLowStock(null);
-        buildBarChart();
+        if (SessionManager.getCurrentUser() != null) {
+            currentUserLabel.setText(SessionManager.getCurrentUser().getFullName());
+        }
+        loadAllData();
     }
 
-    // --- Tab switching -------------------------------------------------------
-
-    @FXML
-    private void showLowStock(ActionEvent event) {
-        activeTab = Tab.LOW_STOCK;
-        setActiveTab(btnTabLowStock);
-
-        List<InventoryItem> items = InventoryController.masterData.stream()
-            .filter(i -> i.getCondition().equals("LOW STOCK") || i.getCondition().equals("OUT OF STOCK"))
-            .collect(Collectors.toList());
-
-        showAlert(items.isEmpty() ? null :
-            items.size() + " item" + (items.size() == 1 ? " is" : "s are") +
-            " below the stock threshold and require immediate procurement.");
-
-        buildStockTable(items);
+    private void loadAllData() {
+        loadLowStockData();
+        loadDamagedData();
+        loadCategoryData();
+        loadSummaryStats();
     }
 
-    @FXML
-    private void showDamaged(ActionEvent event) {
-        activeTab = Tab.DAMAGED;
-        setActiveTab(btnTabDamaged);
+    private void loadLowStockData() {
+        colLsItemName.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(0)));
+        colLsCategory.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(1)));
+        colLsQuantity.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(2)));
+        colLsThreshold.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(3)));
+        colLsSupplier.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(4)));
 
-        List<InventoryItem> items = InventoryController.masterData.stream()
-            .filter(i -> i.getCondition().equals("FAIR"))
-            .collect(Collectors.toList());
+        // Red quantity column
+        colLsQuantity.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(item);
+                    setStyle("-fx-text-fill: #DC2626; -fx-font-weight: bold;");
+                }
+            }
+        });
 
-        showAlert(items.isEmpty() ? null :
-            items.size() + " item" + (items.size() == 1 ? " is" : "s are") +
-            " reported as damaged or in fair condition and require review.");
+        // Yellow row highlighting
+        lowStockTable.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(ObservableList<String> item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setStyle("");
+                } else {
+                    setStyle("-fx-background-color: #FFFBEB;");
+                }
+            }
+        });
 
-        buildStockTable(items);
+        ObservableList<ObservableList<String>> data = FXCollections.observableArrayList();
+        String sql = "SELECT i.item_name, c.category_name, i.quantity, i.low_stock_threshold, " +
+                "COALESCE(s.supplier_name, '—') " +
+                "FROM items i " +
+                "LEFT JOIN categories c ON i.category_id = c.category_id " +
+                "LEFT JOIN suppliers s ON i.supplier_id = s.supplier_id " +
+                "WHERE i.quantity < i.low_stock_threshold " +
+                "ORDER BY i.quantity ASC";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                ObservableList<String> row = FXCollections.observableArrayList();
+                row.add(rs.getString(1));
+                row.add(rs.getString(2));
+                row.add(String.valueOf(rs.getInt(3)));
+                row.add(String.valueOf(rs.getInt(4)));
+                row.add(rs.getString(5));
+                data.add(row);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        lowStockTable.setItems(data);
+        lowStockBannerLabel.setText(data.size() + " items below threshold");
     }
 
-    @FXML
-    private void showByCategory(ActionEvent event) {
-        activeTab = Tab.CATEGORY;
-        setActiveTab(btnTabCategory);
-        showAlert(null);
-        buildCategoryTable();
+    private void loadDamagedData() {
+        colDmItemName.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(0)));
+        colDmCategory.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(1)));
+        colDmLocation.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(2)));
+        colDmCondition.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(3)));
+        colDmSupplier.setCellValueFactory(param -> new SimpleStringProperty(param.getValue().get(4)));
+
+        ObservableList<ObservableList<String>> data = FXCollections.observableArrayList();
+        String sql = "SELECT i.item_name, c.category_name, l.location_name, i.item_condition, " +
+                "COALESCE(s.supplier_name, '—') " +
+                "FROM items i " +
+                "LEFT JOIN categories c ON i.category_id = c.category_id " +
+                "LEFT JOIN locations l ON i.location_id = l.location_id " +
+                "LEFT JOIN suppliers s ON i.supplier_id = s.supplier_id " +
+                "WHERE i.item_condition = 'DAMAGED' " +
+                "ORDER BY i.item_name ASC";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                ObservableList<String> row = FXCollections.observableArrayList();
+                row.add(rs.getString(1));
+                row.add(rs.getString(2));
+                row.add(rs.getString(3));
+                row.add(rs.getString(4));
+                row.add(rs.getString(5));
+                data.add(row);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        damagedTable.setItems(data);
+        damagedCountLabel.setText(String.valueOf(data.size()));
+        damagedDescLabel.setText(data.size() == 1
+                ? "item requires immediate assessment"
+                : "items require immediate assessment");
     }
 
-    private void setActiveTab(Button active) {
-        String on  = "-fx-background-color: transparent; -fx-text-fill: #1e2a3a; -fx-font-weight: bold; " +
-                     "-fx-font-size: 14px; -fx-border-color: transparent transparent #1e2a3a transparent; " +
-                     "-fx-border-width: 0 0 3 0; -fx-padding: 10 20 10 0; -fx-cursor: hand;";
-        String off = "-fx-background-color: transparent; -fx-text-fill: #8a9ab0; -fx-font-size: 14px; " +
-                     "-fx-border-color: transparent; -fx-padding: 10 20 10 20; -fx-cursor: hand;";
-        btnTabLowStock.setStyle(off);
-        btnTabDamaged .setStyle(off);
-        btnTabCategory.setStyle(off);
-        active.setStyle(on);
-    }
+    private void loadCategoryData() {
+        String sql = "SELECT c.category_name, COUNT(i.item_id) AS item_count " +
+                "FROM categories c " +
+                "LEFT JOIN items i ON c.category_id = i.category_id " +
+                "GROUP BY c.category_id " +
+                "ORDER BY item_count DESC";
 
-    private void showAlert(String message) {
-        if (message == null) {
-            hboxAlert.setVisible(false);
-            hboxAlert.setManaged(false);
-        } else {
-            lblAlertText.setText(message);
-            hboxAlert.setVisible(true);
-            hboxAlert.setManaged(true);
+        categoryMiniContainer.getChildren().clear();
+        categoryBarsContainer.getChildren().clear();
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            int maxCount = 0;
+            java.util.List<String[]> categories = new java.util.ArrayList<>();
+
+            while (rs.next()) {
+                String name = rs.getString("category_name");
+                int count = rs.getInt("item_count");
+                if (count > maxCount) maxCount = count;
+                categories.add(new String[]{name, String.valueOf(count)});
+            }
+
+            for (String[] cat : categories) {
+                String name = cat[0];
+                int count = Integer.parseInt(cat[1]);
+                double progress = maxCount > 0 ? (double) count / maxCount : 0;
+
+                // Mini container row
+                VBox catBox = new VBox(4);
+                HBox headerRow = new HBox();
+                headerRow.setAlignment(Pos.CENTER_LEFT);
+
+                Label nameLabel = new Label(name);
+                nameLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
+                HBox.setHgrow(nameLabel, Priority.ALWAYS);
+                nameLabel.setMaxWidth(Double.MAX_VALUE);
+
+                Label countLabel = new Label(count + " Items");
+                countLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #1565C0; -fx-font-weight: bold;");
+
+                headerRow.getChildren().addAll(nameLabel, countLabel);
+
+                ProgressBar bar = new ProgressBar(progress);
+                bar.setMaxWidth(Double.MAX_VALUE);
+                bar.setPrefHeight(8);
+                bar.setStyle("-fx-accent: #1565C0;");
+
+                catBox.getChildren().addAll(headerRow, bar);
+                categoryMiniContainer.getChildren().add(catBox);
+
+                // Full bars container (for category tab)
+                VBox fullCatBox = new VBox(4);
+                HBox fullHeader = new HBox();
+                fullHeader.setAlignment(Pos.CENTER_LEFT);
+
+                Label fullName = new Label(name);
+                fullName.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
+                HBox.setHgrow(fullName, Priority.ALWAYS);
+                fullName.setMaxWidth(Double.MAX_VALUE);
+
+                Label fullCount = new Label(count + " Items");
+                fullCount.setStyle("-fx-font-size: 14px; -fx-text-fill: #1565C0; -fx-font-weight: bold;");
+
+                fullHeader.getChildren().addAll(fullName, fullCount);
+
+                ProgressBar fullBar = new ProgressBar(progress);
+                fullBar.setMaxWidth(Double.MAX_VALUE);
+                fullBar.setPrefHeight(10);
+                fullBar.setStyle("-fx-accent: #1565C0;");
+
+                fullCatBox.getChildren().addAll(fullHeader, fullBar);
+                categoryBarsContainer.getChildren().add(fullCatBox);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 
-    private void updateTabLabels() {
-        long lowCount = InventoryController.masterData.stream()
-            .filter(i -> i.getCondition().equals("LOW STOCK") || i.getCondition().equals("OUT OF STOCK"))
-            .count();
-        long damCount = InventoryController.masterData.stream()
-            .filter(i -> i.getCondition().equals("FAIR"))
-            .count();
-        btnTabLowStock.setText("Low Stock (" + lowCount + ")");
-        btnTabDamaged .setText("Damaged Items (" + damCount + ")");
-    }
+    private void loadSummaryStats() {
+        try (Connection conn = DatabaseConnection.getConnection()) {
 
-    // --- Stock / Damaged table -----------------------------------------------
+            // Total assets
+            try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM items");
+                 ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) totalAssetsLabel.setText(String.valueOf(rs.getInt(1)));
+            }
 
-    private void buildStockTable(List<InventoryItem> items) {
-        vboxContent.getChildren().clear();
-        vboxContent.getChildren().add(buildStockHeader());
-        for (InventoryItem item : items) {
-            vboxContent.getChildren().add(buildStockRow(item));
+            // Items at risk
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "SELECT COUNT(*) FROM items WHERE item_condition = 'DAMAGED' OR quantity < low_stock_threshold");
+                 ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) itemsAtRiskLabel.setText(String.valueOf(rs.getInt(1)));
+            }
+
+            // Total suppliers
+            try (PreparedStatement ps = conn.prepareStatement("SELECT COUNT(*) FROM suppliers");
+                 ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) totalSuppliersLabel.setText(String.valueOf(rs.getInt(1)));
+            }
+
+            // Net valuation
+            try (PreparedStatement ps = conn.prepareStatement(
+                    "SELECT COALESCE(SUM(quantity * low_stock_threshold), 0) FROM items");
+                 ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    double val = rs.getDouble(1);
+                    if (val >= 1000) {
+                        netValuationLabel.setText(String.format("$%.1fk", val / 1000));
+                    } else {
+                        netValuationLabel.setText("$" + String.format("%.0f", val));
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
-        if (items.isEmpty()) {
-            Label empty = new Label("No items to display for this report.");
-            empty.setStyle("-fx-font-size: 13px; -fx-text-fill: #8a9ab0; -fx-padding: 20 16 20 16;");
-            vboxContent.getChildren().add(empty);
-        }
-    }
-
-    private HBox buildStockHeader() {
-        String hs = "-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;";
-        Label hName = new Label("ITEM NAME");
-        HBox.setHgrow(hName, Priority.ALWAYS);
-        hName.setStyle(hs);
-        Label hCat  = fixed("CATEGORY", RC_CATEGORY, hs);
-        Label hQty  = fixed("QUANTITY",  RC_QUANTITY, hs);
-        Label hLoc  = fixed("LOCATION",  RC_LOCATION, hs);
-        Label hStat = fixed("STATUS",    RC_STATUS,   hs);
-        hStat.setAlignment(Pos.CENTER);
-
-        HBox row = new HBox(0, hName, hCat, hQty, hLoc, hStat);
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.setStyle("-fx-background-color: #f8fafc; -fx-padding: 10 16 10 16; " +
-                     "-fx-border-color: transparent transparent #dde3ed transparent; -fx-border-width: 0 0 1 0;");
-        return row;
-    }
-
-    private HBox buildStockRow(InventoryItem item) {
-        Label lName = new Label(item.getItemName());
-        HBox.setHgrow(lName, Priority.ALWAYS);
-        lName.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;");
-
-        Label lCat  = fixed(item.getCategory(), RC_CATEGORY, "-fx-font-size: 13px; -fx-text-fill: #5a6a7a;");
-        Label lQty  = fixed(String.valueOf(item.getQuantity()), RC_QUANTITY, "-fx-font-size: 13px; -fx-text-fill: #2c3e50;");
-        Label lLoc  = fixed(item.getLocation(), RC_LOCATION,  "-fx-font-size: 13px; -fx-text-fill: #5a6a7a;");
-
-        Label lStat = new Label(mapStatus(item.getCondition()));
-        lStat.setMinWidth(RC_STATUS);
-        lStat.setMaxWidth(RC_STATUS);
-        lStat.setAlignment(Pos.CENTER);
-        lStat.setStyle(statusBadgeStyle(item.getCondition()));
-
-        HBox row = new HBox(0, lName, lCat, lQty, lLoc, lStat);
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.setStyle("-fx-background-color: white; -fx-padding: 14 16 14 16; " +
-                     "-fx-border-color: transparent transparent #dde3ed transparent; -fx-border-width: 0 0 1 0;");
-        return row;
-    }
-
-    // --- Category summary table ----------------------------------------------
-
-    private void buildCategoryTable() {
-        vboxContent.getChildren().clear();
-        vboxContent.getChildren().add(buildCategoryHeader());
-
-        Map<String, List<InventoryItem>> grouped = InventoryController.masterData.stream()
-            .collect(Collectors.groupingBy(InventoryItem::getCategory));
-
-        List<String> cats = new ArrayList<>(grouped.keySet());
-        Collections.sort(cats);
-
-        for (String cat : cats) {
-            vboxContent.getChildren().add(buildCategoryRow(cat, grouped.get(cat)));
-        }
-    }
-
-    private HBox buildCategoryHeader() {
-        String hs = "-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;";
-        Label hCat  = fixed("CATEGORY",       CC_CATEGORY, hs);
-        Label hItm  = fixed("ITEMS",           CC_ITEMS,    hs);
-        Label hQty  = fixed("TOTAL QTY",       CC_QTY,      hs);
-        Label hLow  = fixed("LOW / CRITICAL",  CC_LOWSTOCK, hs);
-        Label hStat = new Label("STATUS");
-        HBox.setHgrow(hStat, Priority.ALWAYS);
-        hStat.setStyle(hs);
-
-        HBox row = new HBox(0, hCat, hItm, hQty, hLow, hStat);
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.setStyle("-fx-background-color: #f8fafc; -fx-padding: 10 16 10 16; " +
-                     "-fx-border-color: transparent transparent #dde3ed transparent; -fx-border-width: 0 0 1 0;");
-        return row;
-    }
-
-    private HBox buildCategoryRow(String category, List<InventoryItem> items) {
-        int totalItems = items.size();
-        int totalQty   = items.stream().mapToInt(InventoryItem::getQuantity).sum();
-        long critical  = items.stream()
-            .filter(i -> i.getCondition().equals("LOW STOCK") || i.getCondition().equals("OUT OF STOCK"))
-            .count();
-
-        Label lCat  = fixed(category,                    CC_CATEGORY,
-            "-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;");
-        Label lItm  = fixed(String.valueOf(totalItems),  CC_ITEMS,
-            "-fx-font-size: 13px; -fx-text-fill: #2c3e50;");
-        Label lQty  = fixed(String.valueOf(totalQty),    CC_QTY,
-            "-fx-font-size: 13px; -fx-text-fill: #2c3e50;");
-        Label lLow  = fixed(String.valueOf(critical),    CC_LOWSTOCK,
-            critical > 0 ? "-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"
-                         : "-fx-font-size: 13px; -fx-text-fill: #2c3e50;");
-
-        Label lStat = new Label(critical > 0 ? "ACTION NEEDED" : "HEALTHY");
-        HBox.setHgrow(lStat, Priority.ALWAYS);
-        lStat.setStyle(critical > 0
-            ? "-fx-background-color: #ffe5e5; -fx-text-fill: #e74c3c; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 4;"
-            : "-fx-background-color: #e6f9ef; -fx-text-fill: #27ae60; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 4;");
-
-        HBox row = new HBox(0, lCat, lItm, lQty, lLow, lStat);
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.setStyle("-fx-background-color: white; -fx-padding: 14 16 14 16; " +
-                     "-fx-border-color: transparent transparent #dde3ed transparent; -fx-border-width: 0 0 1 0;");
-        return row;
-    }
-
-    // --- Bar chart -----------------------------------------------------------
-
-    private void buildBarChart() {
-        hboxChart.getChildren().clear();
-
-        Map<String, Long> counts = InventoryController.masterData.stream()
-            .collect(Collectors.groupingBy(InventoryItem::getCategory, Collectors.counting()));
-
-        long maxCount = counts.values().stream().mapToLong(Long::longValue).max().orElse(1);
-
-        List<Map.Entry<String, Long>> entries = new ArrayList<>(counts.entrySet());
-        entries.sort((a, b) -> Long.compare(b.getValue(), a.getValue()));
-        if (entries.size() > 8) entries = entries.subList(0, 8);
-
-        for (Map.Entry<String, Long> entry : entries) {
-            double ratio  = (double) entry.getValue() / maxCount;
-            double height = Math.max(8, 80 * ratio);
-
-            Region bar = new Region();
-            bar.setPrefWidth(44);
-            bar.setPrefHeight(height);
-            bar.setStyle("-fx-background-color: #1e3a5f; -fx-background-radius: 3 3 0 0;");
-
-            VBox wrapper = new VBox(bar);
-            wrapper.setAlignment(Pos.BOTTOM_CENTER);
-            wrapper.setPrefHeight(90);
-            wrapper.setPrefWidth(50);
-            hboxChart.getChildren().add(wrapper);
-        }
-    }
-
-    // --- Helpers -------------------------------------------------------------
-
-    /** Creates a Label with fixed min/max width. */
-    private Label fixed(String text, double width, String style) {
-        Label l = new Label(text);
-        l.setMinWidth(width);
-        l.setMaxWidth(width);
-        l.setStyle(style);
-        return l;
-    }
-
-    private String mapStatus(String condition) {
-        switch (condition) {
-            case "OUT OF STOCK": return "CRITICAL";
-            case "LOW STOCK":    return "LOW STOCK";
-            case "FAIR":         return "DAMAGED";
-            default:             return condition;
-        }
-    }
-
-    private String statusBadgeStyle(String condition) {
-        switch (condition) {
-            case "OUT OF STOCK":
-                return "-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 4;";
-            case "LOW STOCK":
-                return "-fx-background-color: #ffe5e5; -fx-text-fill: #e74c3c; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 4;";
-            case "FAIR":
-                return "-fx-background-color: #fff3e0; -fx-text-fill: #e67e22; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 4;";
-            default:
-                return "-fx-background-color: #e8ecf1; -fx-text-fill: #5a6a7a; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 3 10 3 10; -fx-background-radius: 4;";
-        }
-    }
-
-    // --- Toolbar actions -----------------------------------------------------
-
-    @FXML
-    private void refreshData(ActionEvent event) {
-        updateTabLabels();
-        switch (activeTab) {
-            case LOW_STOCK: showLowStock(null);    break;
-            case DAMAGED:   showDamaged(null);     break;
-            case CATEGORY:  showByCategory(null);  break;
-        }
-        buildBarChart();
     }
 
     @FXML
-    private void exportToCsv(ActionEvent event) {
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setTitle("Export to CSV");
-        a.setHeaderText(null);
-        a.setContentText("CSV export will be available in the next release.");
-        a.showAndWait();
+    private void showLowStockTab() {
+        lowStockSection.setVisible(true);
+        lowStockSection.setManaged(true);
+        damagedSection.setVisible(false);
+        damagedSection.setManaged(false);
+        categorySection.setVisible(false);
+        categorySection.setManaged(false);
+
+        tabLowStock.setStyle("-fx-background-color: transparent; -fx-text-fill: #1565C0; -fx-font-size: 14px; -fx-font-weight: bold; -fx-border-color: transparent transparent #1565C0 transparent; -fx-border-width: 0 0 2 0; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        tabDamagedItems.setStyle("-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 14px; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        tabInventoryByCategory.setStyle("-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 14px; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        activeTab = "lowStock";
     }
 
-    // --- Navigation ----------------------------------------------------------
+    @FXML
+    private void showDamagedTab() {
+        damagedSection.setVisible(true);
+        damagedSection.setManaged(true);
+        lowStockSection.setVisible(false);
+        lowStockSection.setManaged(false);
+        categorySection.setVisible(false);
+        categorySection.setManaged(false);
 
-    @FXML private void navOverview(ActionEvent event)  { /* placeholder */ }
-    @FXML private void navAuditLog(ActionEvent event)  { /* placeholder */ }
-    @FXML private void navReports(ActionEvent event)   { /* already here */ }
+        tabDamagedItems.setStyle("-fx-background-color: transparent; -fx-text-fill: #1565C0; -fx-font-size: 14px; -fx-font-weight: bold; -fx-border-color: transparent transparent #1565C0 transparent; -fx-border-width: 0 0 2 0; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        tabLowStock.setStyle("-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 14px; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        tabInventoryByCategory.setStyle("-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 14px; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        activeTab = "damaged";
+    }
 
-    @FXML private void navDashboard(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("dashboard-view.fxml", 1220, 850);
+    @FXML
+    private void showCategoryTab() {
+        categorySection.setVisible(true);
+        categorySection.setManaged(true);
+        lowStockSection.setVisible(false);
+        lowStockSection.setManaged(false);
+        damagedSection.setVisible(false);
+        damagedSection.setManaged(false);
+
+        tabInventoryByCategory.setStyle("-fx-background-color: transparent; -fx-text-fill: #1565C0; -fx-font-size: 14px; -fx-font-weight: bold; -fx-border-color: transparent transparent #1565C0 transparent; -fx-border-width: 0 0 2 0; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        tabLowStock.setStyle("-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 14px; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        tabDamagedItems.setStyle("-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 14px; -fx-border-color: transparent; -fx-cursor: hand; -fx-padding: 0 16 0 16;");
+        activeTab = "category";
     }
-    @FXML private void navInventory(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("inventory-view.fxml", 1220, 850);
+
+    @FXML
+    private void handleRefresh() {
+        loadAllData();
     }
-    @FXML private void navCategories(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("categories-view.fxml", 1220, 850);
+
+    @FXML
+    private void handleExportCsv() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Export CSV");
+        fileChooser.setInitialFileName("sims-report.csv");
+        fileChooser.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("CSV Files", "*.csv"));
+        File file = fileChooser.showSaveDialog(exportCsvBtn.getScene().getWindow());
+
+        if (file != null) {
+            try (PrintWriter pw = new PrintWriter(new FileWriter(file))) {
+                if ("lowStock".equals(activeTab)) {
+                    pw.println("Item Name,Category,Quantity,Threshold,Supplier");
+                    for (ObservableList<String> row : lowStockTable.getItems()) {
+                        pw.println(String.join(",", row));
+                    }
+                } else if ("damaged".equals(activeTab)) {
+                    pw.println("Item Name,Category,Location,Condition,Supplier");
+                    for (ObservableList<String> row : damagedTable.getItems()) {
+                        pw.println(String.join(",", row));
+                    }
+                } else {
+                    pw.println("Report: Inventory by Category");
+                    pw.println("See application for full details.");
+                }
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Export Complete");
+                alert.setHeaderText(null);
+                alert.setContentText("Report exported successfully.");
+                alert.showAndWait();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
-    @FXML private void navLocations(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("locations-view.fxml", 1220, 850);
+
+    @FXML
+    private void handleLogDamage() {
+        TextInputDialog dialog = new TextInputDialog();
+        dialog.setTitle("Log New Damage");
+        dialog.setHeaderText("Enter item name to mark as damaged:");
+        dialog.setContentText(null);
+
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(itemName -> {
+            String sql = "UPDATE items SET item_condition = 'DAMAGED' WHERE item_name = ?";
+            try (Connection conn = DatabaseConnection.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(sql)) {
+                ps.setString(1, itemName);
+                int updated = ps.executeUpdate();
+                if (updated > 0) {
+                    loadAllData();
+                    Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                    alert.setTitle("Success");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Item marked as damaged.");
+                    alert.showAndWait();
+                } else {
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Not Found");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Item not found: " + itemName);
+                    alert.showAndWait();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        });
     }
-    @FXML private void navSuppliers(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("suppliers-view.fxml", 1220, 850);
+
+    @FXML
+    private void handleLogout() throws IOException {
+        SessionManager.clearSession();
+        navigateTo("/com/cts/javasimsfx/login-view.fxml", "SIMS - Login");
     }
-    @FXML private void navSettings(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("settings-view.fxml", 1220, 850);
+
+    @FXML
+    private void goToDashboard() throws IOException {
+        navigateTo("/com/cts/javasimsfx/dashboard-view.fxml", "SIMS - Dashboard");
     }
-    @FXML private void logout(ActionEvent event) throws IOException {
-        new JavaSimsFxApp().changeScene("login-view.fxml", 1100, 750);
+
+    @FXML
+    private void goToInventory() throws IOException {
+        navigateTo("/com/cts/javasimsfx/inventory-view.fxml", "SIMS - Inventory");
+    }
+
+    @FXML
+    private void goToSuppliers() throws IOException {
+        navigateTo("/com/cts/javasimsfx/suppliers-view.fxml", "SIMS - Suppliers");
+    }
+
+    @FXML
+    private void goToPurchaseOrders() throws IOException {
+        navigateTo("/com/cts/javasimsfx/purchase-orders-view.fxml", "SIMS - Purchase Orders");
+    }
+
+    @FXML
+    private void goToSettings() throws IOException {
+        navigateTo("/com/cts/javasimsfx/settings-view.fxml", "SIMS - Settings");
+    }
+
+    private void navigateTo(String fxmlPath, String title) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        Parent root = loader.load();
+        Stage stage = (Stage) exportCsvBtn.getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.setTitle(title);
     }
 }

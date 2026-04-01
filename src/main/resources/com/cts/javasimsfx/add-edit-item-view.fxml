@@ -1,242 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.Spinner?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="850.0" prefWidth="1220.0"
-            style="-fx-background-color: #f0f4f8;"
-            xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.cts.javasimsfx.AddEditItemController">
-
-  <!-- TOP NAV BAR — Inventory tab active -->
-  <top>
-    <HBox alignment="CENTER_LEFT" prefHeight="55.0"
-          style="-fx-background-color: #1e2a3a; -fx-padding: 0 20 0 20;">
-      <Label text="Ontario Virtual High-School"
-             style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;" />
-      <Region HBox.hgrow="ALWAYS" />
-      <Button text="Dashboard" mnemonicParsing="false" onAction="#navDashboard"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="Inventory" mnemonicParsing="false" onAction="#navInventory"
-              style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 13px; -fx-padding: 17 14 14 14; -fx-cursor: hand; -fx-border-color: transparent transparent white transparent; -fx-border-width: 0 0 3 0;" />
-      <Button text="Reports" mnemonicParsing="false" onAction="#navReports"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-padding: 17 14 17 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Separator orientation="VERTICAL" style="-fx-padding: 0 15 0 15; -fx-opacity: 0.3;" />
-      <Label text="Admin"
-             style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 8 0 8;" />
-      <Button fx:id="btnLogout" text="&#x23FB;" mnemonicParsing="false" onAction="#logout"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 5 5 5 5;" />
-    </HBox>
-  </top>
-
-  <!-- LEFT SIDEBAR — Inventory highlighted -->
-  <left>
-    <VBox prefWidth="185.0" style="-fx-background-color: #1e2a3a;">
-      <Label text="MANAGEMENT PORTAL"
-             style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #6b7a8d; -fx-padding: 20 15 8 15;"
-             wrapText="true" />
-      <Button text="  Dashboard" mnemonicParsing="false" onAction="#navDashboard"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Inventory" mnemonicParsing="false" onAction="#navInventory"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: #2d3f55; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Categories" mnemonicParsing="false" onAction="#navCategories"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Locations" mnemonicParsing="false" onAction="#navLocations"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Reports" mnemonicParsing="false" onAction="#navReports"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Suppliers" mnemonicParsing="false" onAction="#navSuppliers"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Settings" mnemonicParsing="false" onAction="#navSettings"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 18; -fx-cursor: hand; -fx-border-color: transparent;" />
-    </VBox>
-  </left>
-
-  <!-- MAIN CONTENT -->
-  <center>
-    <ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc; -fx-background: #f8fafc; -fx-border-color: transparent;">
-      <VBox spacing="20" style="-fx-padding: 28 28 28 28; -fx-background-color: #f8fafc;">
-
-        <!-- Page Title -->
-        <VBox spacing="4">
-          <Label fx:id="lblPageTitle" text="Add New Item"
-                 style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-          <Label fx:id="lblPageSubtitle" text="Fill in the details below to add a new item to the inventory."
-                 style="-fx-font-size: 13px; -fx-text-fill: #6b7a8d;" />
-        </VBox>
-
-        <!-- FORM CARD -->
-        <VBox spacing="0"
-              style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8;">
-
-          <!-- Card header -->
-          <HBox alignment="CENTER_LEFT" style="-fx-padding: 16 20 16 20; -fx-border-color: transparent transparent #dde3ed transparent; -fx-border-width: 0 0 1 0;">
-            <Label text="Item Details"
-                   style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Label text="* Required fields"
-                   style="-fx-font-size: 12px; -fx-text-fill: #e74c3c;" />
-          </HBox>
-
-          <!-- Form body -->
-          <VBox spacing="18" style="-fx-padding: 24 24 24 24;">
-
-            <!-- Row 1: Item Name | Category -->
-            <HBox spacing="20">
-              <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <HBox spacing="2">
-                  <Label text="ITEM NAME"
-                         style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-                  <Label text="*" style="-fx-font-size: 11px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;" />
-                </HBox>
-                <TextField fx:id="txtItemName" promptText="e.g. Dell Latitude 5420 Laptop"
-                           style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13px; -fx-padding: 8 12 8 12; -fx-text-fill: #2c3e50;"
-                           maxWidth="1.7976931348623157E308" />
-              </VBox>
-              <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <HBox spacing="2">
-                  <Label text="CATEGORY"
-                         style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-                  <Label text="*" style="-fx-font-size: 11px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;" />
-                </HBox>
-                <ComboBox fx:id="cmbCategory" maxWidth="1.7976931348623157E308" prefHeight="36.0"
-                          style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
-              </VBox>
-            </HBox>
-
-            <!-- Row 2: Quantity | Location -->
-            <HBox spacing="20">
-              <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <HBox spacing="2">
-                  <Label text="QUANTITY"
-                         style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-                  <Label text="*" style="-fx-font-size: 11px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;" />
-                </HBox>
-                <Spinner fx:id="spnQuantity" min="0" max="9999" initialValue="1" editable="true"
-                         maxWidth="1.7976931348623157E308" prefHeight="36.0"
-                         style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
-              </VBox>
-              <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <HBox spacing="2">
-                  <Label text="LOCATION"
-                         style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-                  <Label text="*" style="-fx-font-size: 11px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;" />
-                </HBox>
-                <ComboBox fx:id="cmbLocation" maxWidth="1.7976931348623157E308" prefHeight="36.0"
-                          style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
-              </VBox>
-            </HBox>
-
-            <!-- Row 3: Condition | Supplier -->
-            <HBox spacing="20">
-              <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <HBox spacing="2">
-                  <Label text="CONDITION"
-                         style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-                  <Label text="*" style="-fx-font-size: 11px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;" />
-                </HBox>
-                <ComboBox fx:id="cmbCondition" maxWidth="1.7976931348623157E308" prefHeight="36.0"
-                          style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
-              </VBox>
-              <VBox spacing="6" HBox.hgrow="ALWAYS">
-                <Label text="SUPPLIER"
-                       style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-                <ComboBox fx:id="cmbSupplier" maxWidth="1.7976931348623157E308" prefHeight="36.0"
-                          style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-font-size: 13px;" />
-              </VBox>
-            </HBox>
-
-            <!-- Row 4: Description (full-width) -->
+<VBox prefWidth="620.0" spacing="0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.cts.javasimsfx.AddEditItemController">
+   <children>
+      <!-- Title Bar -->
+      <HBox alignment="CENTER_LEFT" prefHeight="56.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 20 0 20;">
+         <children>
+            <Label fx:id="titleLabel" text="Add New Item" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+            <Button fx:id="closeBtn" mnemonicParsing="false" onAction="#handleClose" text="✕" style="-fx-background-color: transparent; -fx-text-fill: #6B7280; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: transparent;" />
+         </children>
+      </HBox>
+      <!-- Form Content -->
+      <VBox spacing="16" style="-fx-padding: 24 24 16 24;">
+         <children>
+            <GridPane hgap="16" vgap="16">
+               <columnConstraints>
+                  <ColumnConstraints percentWidth="50.0" />
+                  <ColumnConstraints percentWidth="50.0" />
+               </columnConstraints>
+               <!-- Row 0: Item Name / Location -->
+               <VBox GridPane.columnIndex="0" GridPane.rowIndex="0">
+                  <children>
+                     <Label text="ITEM NAME*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <TextField fx:id="itemNameField" prefWidth="260.0" promptText="Enter item name" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 12 10 12; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                  <children>
+                     <Label text="LOCATION*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <ComboBox fx:id="locationCombo" maxWidth="1.7976931348623157E308" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <!-- Row 1: Category / Supplier -->
+               <VBox GridPane.columnIndex="0" GridPane.rowIndex="1">
+                  <children>
+                     <Label text="CATEGORY*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <ComboBox fx:id="categoryCombo" maxWidth="1.7976931348623157E308" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <VBox GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <children>
+                     <Label text="SUPPLIER" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <ComboBox fx:id="supplierCombo" maxWidth="1.7976931348623157E308" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <!-- Row 2: Quantity / Barcode -->
+               <VBox GridPane.columnIndex="0" GridPane.rowIndex="2">
+                  <children>
+                     <Label text="QUANTITY*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <Spinner fx:id="quantitySpinner" prefHeight="38.0" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <VBox GridPane.columnIndex="1" GridPane.rowIndex="2">
+                  <children>
+                     <Label text="BARCODE" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <TextField fx:id="barcodeField" prefWidth="260.0" promptText="⬛ BC-001" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 12 10 12; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <!-- Row 3: Condition / Low Stock Threshold -->
+               <VBox GridPane.columnIndex="0" GridPane.rowIndex="3">
+                  <children>
+                     <Label text="CONDITION*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <ComboBox fx:id="conditionCombo" maxWidth="1.7976931348623157E308" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+               <VBox GridPane.columnIndex="1" GridPane.rowIndex="3">
+                  <children>
+                     <Label text="LOW STOCK THRESHOLD*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                        <VBox.margin>
+                           <Insets bottom="6" />
+                        </VBox.margin>
+                     </Label>
+                     <Spinner fx:id="thresholdSpinner" prefHeight="38.0" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
+                  </children>
+               </VBox>
+            </GridPane>
+            <!-- Description -->
             <VBox spacing="6">
-              <Label text="DESCRIPTION"
-                     style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #5a6a7a;" />
-              <TextArea fx:id="txtDescription" promptText="Enter a brief description of the item (optional)..."
-                        prefHeight="90.0" wrapText="true"
-                        style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13px; -fx-padding: 8 12 8 12; -fx-text-fill: #2c3e50;" />
+               <children>
+                  <Label text="DESCRIPTION" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;" />
+                  <TextArea fx:id="descriptionArea" prefHeight="90.0" prefWidth="548.0" promptText="Enter item description..." wrapText="true" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 12 10 12; -fx-font-size: 13px;" />
+               </children>
             </VBox>
-
-            <!-- Validation error label -->
-            <Label fx:id="lblError" text=""
-                   style="-fx-font-size: 12px; -fx-text-fill: #e74c3c;" wrapText="true" />
-
-            <!-- Action buttons -->
-            <HBox spacing="12" alignment="CENTER_RIGHT" style="-fx-padding: 6 0 0 0;">
-              <Button text="Cancel" mnemonicParsing="false" onAction="#cancel" prefHeight="38.0" prefWidth="110.0"
-                      style="-fx-background-color: white; -fx-text-fill: #5a6a7a; -fx-font-size: 13px; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-cursor: hand;" />
-              <Button fx:id="btnSave" text="Save Item" mnemonicParsing="false" onAction="#saveItem" prefHeight="38.0" prefWidth="130.0"
-                      style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-border-color: transparent; -fx-cursor: hand;" />
-            </HBox>
-
-          </VBox>
-        </VBox>
-
-        <!-- INFO CARDS ROW -->
-        <HBox spacing="16">
-
-          <!-- Required Fields card -->
-          <VBox spacing="8" HBox.hgrow="ALWAYS"
-                style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16 18 16 18;">
-            <HBox alignment="CENTER_LEFT" spacing="8">
-              <Label text="&#x2139;"
-                     style="-fx-font-size: 15px; -fx-text-fill: #3a6ea5;" />
-              <Label text="Required Fields"
-                     style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-            </HBox>
-            <Label text="Item Name, Category, Quantity, Location and Condition are mandatory before saving."
-                   wrapText="true"
-                   style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d;" />
-          </VBox>
-
-          <!-- Auto-Generation card -->
-          <VBox spacing="8" HBox.hgrow="ALWAYS"
-                style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16 18 16 18;">
-            <HBox alignment="CENTER_LEFT" spacing="8">
-              <Label text="&#x26A1;"
-                     style="-fx-font-size: 15px; -fx-text-fill: #e67e22;" />
-              <Label text="Auto-Generation"
-                     style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-            </HBox>
-            <Label text="A unique Item ID and timestamp will be automatically assigned upon saving."
-                   wrapText="true"
-                   style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d;" />
-          </VBox>
-
-          <!-- Verification card -->
-          <VBox spacing="8" HBox.hgrow="ALWAYS"
-                style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 16 18 16 18;">
-            <HBox alignment="CENTER_LEFT" spacing="8">
-              <Label text="&#x2714;"
-                     style="-fx-font-size: 15px; -fx-text-fill: #27ae60;" />
-              <Label text="Verification"
-                     style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-            </HBox>
-            <Label text="New entries are flagged for supervisor review. Changes take effect immediately in the inventory."
-                   wrapText="true"
-                   style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d;" />
-          </VBox>
-
-        </HBox>
-
+         </children>
       </VBox>
-    </ScrollPane>
-  </center>
-
-</BorderPane>
+      <!-- Footer -->
+      <HBox alignment="CENTER_RIGHT" prefHeight="60.0" spacing="12" style="-fx-background-color: #F9FAFB; -fx-border-color: #E5E7EB; -fx-border-width: 1 0 0 0; -fx-padding: 0 24 0 24;">
+         <children>
+            <Button fx:id="cancelBtn" mnemonicParsing="false" onAction="#handleClose" prefHeight="36.0" prefWidth="90.0" text="Cancel" style="-fx-background-color: white; -fx-text-fill: #374151; -fx-font-size: 13px; -fx-border-color: #D1D5DB; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" />
+            <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSave" prefHeight="36.0" prefWidth="130.0" text="Save Changes" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

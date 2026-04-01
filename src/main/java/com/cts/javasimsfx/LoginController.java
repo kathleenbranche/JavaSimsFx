@@ -1,117 +1,74 @@
 package com.cts.javasimsfx;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.paint.Color;
-import javafx.event.ActionEvent;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import java.sql.SQLException;
 
 public class LoginController implements Initializable {
 
-    @FXML private Button btnLogin;
-    @FXML private TextField tBoxUsername;
-    @FXML private PasswordField tBoxPassword;
-    @FXML private TextField tBoxPasswordVisible;
-    @FXML private CheckBox chkShowPassword;
-    @FXML private ComboBox<String> cBoxRole;
-    @FXML private Label lblWrongLogin;
-    @FXML private Hyperlink lblRegister;
+    @FXML
+    private TextField usernameField;
+
+    @FXML
+    private PasswordField passwordField;
+
+    @FXML
+    private Button loginBtn;
+
+    @FXML
+    private Label errorLabel;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        tBoxPasswordVisible.textProperty().bindBidirectional(tBoxPassword.textProperty());
-        loadRolesFromDatabase();
-    }
-
-    private void loadRolesFromDatabase() {
-        try {
-            DatabaseConnection dc = new DatabaseConnection();
-            String query = "SELECT DISTINCT userrole FROM tblUser WHERE active = 1";
-            dc.rst = dc.stat.executeQuery(query);
-            while (dc.rst.next()) {
-                cBoxRole.getItems().add(dc.rst.getString("userrole"));
-            }
-        } catch (Exception e) {
-            cBoxRole.setItems(FXCollections.observableArrayList("School Supervisor", "School Superintendent", "Admin"));
-        }
+        loginBtn.disableProperty().bind(
+                usernameField.textProperty().isEmpty()
+                        .or(passwordField.textProperty().isEmpty())
+        );
     }
 
     @FXML
-    void userLogin(ActionEvent event) throws IOException, SQLException {
-        checkLogin();
-    }
+    private void handleLogin() throws IOException {
+        String username = usernameField.getText().trim();
+        String password = passwordField.getText();
 
-    @FXML
-    private void checkLogin() throws IOException, SQLException {
-        JavaSimsFxApp d = new JavaSimsFxApp();
-        String username = tBoxUsername.getText().trim();
-        String password = tBoxPassword.getText();
-        String role = cBoxRole.getValue();
+        UserDAO userDAO = new UserDAO();
+        User user = userDAO.loginUser(username, password);
 
-        if (username.isEmpty() || password.isEmpty() || role == null) {
-            lblWrongLogin.setTextFill(Color.BLUE);
-            lblWrongLogin.setText("Please enter your username, password and role.");
-            return;
-        }
+        if (user != null) {
+            SessionManager.setCurrentUser(user);
 
-        DatabaseConnection dc = new DatabaseConnection();
-        String query = "SELECT username, password, active FROM tblUser WHERE username = ? AND password = ? AND userRole = ? AND active = 1";
-        dc.ps = dc.con.prepareStatement(query);
-        dc.ps.setString(1, username);
-        dc.ps.setString(2, password);
-        dc.ps.setString(3, role);
-        dc.rst = dc.ps.executeQuery();
+            FXMLLoader loader = new FXMLLoader(getClass()
+                    .getResource("/com/cts/javasimsfx/dashboard-view.fxml"));
+            Parent root = loader.load();
 
-        if (dc.rst.next()) {
-            lblWrongLogin.setTextFill(Color.GREEN);
-            lblWrongLogin.setText("Credentials Authenticated");
-            d.changeScene("dashboard-view.fxml", 1220, 850);
+            Stage stage = (Stage) loginBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("SIMS - Dashboard");
         } else {
-            lblWrongLogin.setTextFill(Color.RED);
-            lblWrongLogin.setText("Wrong username, password or role!");
+            errorLabel.setVisible(true);
+            errorLabel.setManaged(true);
         }
     }
 
     @FXML
-    private void togglePassword(ActionEvent event) {
-        if (chkShowPassword.isSelected()) {
-            tBoxPasswordVisible.setVisible(true);
-            tBoxPasswordVisible.setManaged(true);
-            tBoxPassword.setVisible(false);
-            tBoxPassword.setManaged(false);
-        } else {
-            tBoxPassword.setVisible(true);
-            tBoxPassword.setManaged(true);
-            tBoxPasswordVisible.setVisible(false);
-            tBoxPasswordVisible.setManaged(false);
-        }
-    }
+    private void goToRegister() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass()
+                .getResource("/com/cts/javasimsfx/register-user-view.fxml"));
+        Parent root = loader.load();
 
-    @FXML
-    private void forgotId(ActionEvent event) {
-        lblWrongLogin.setTextFill(Color.BLUE);
-        lblWrongLogin.setText("Please contact your system administrator.");
-    }
-
-    @FXML
-    void registerUser(ActionEvent event) throws IOException {
-        try {
-            JavaSimsFxApp d = new JavaSimsFxApp();
-            d.changeScene("register-user-view.fxml", 1100, 750);
-        } catch (IOException e) {
-            throw new IOException(e);
-        }
+        Stage stage = (Stage) loginBtn.getScene().getWindow();
+        stage.setScene(new Scene(root));
+        stage.setTitle("SIMS - Register");
     }
 }

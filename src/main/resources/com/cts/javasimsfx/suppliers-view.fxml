@@ -1,173 +1,172 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="850.0" prefWidth="1220.0"
-            style="-fx-background-color: #f0f4f8;"
-            xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.cts.javasimsfx.SuppliersController">
-
-  <!-- TOP NAV BAR -->
-  <top>
-    <HBox alignment="CENTER_LEFT" prefHeight="55.0"
-          style="-fx-background-color: #1e2a3a; -fx-padding: 0 20 0 20;">
-      <Label text="The Institutional Ledger"
-             style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;" />
-      <Region HBox.hgrow="ALWAYS" />
-      <Label text="Admin"
-             style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 8 0 8;" />
-      <Button mnemonicParsing="false" onAction="#logout" text="&#x23FB;"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 5 5 5 5;" />
-    </HBox>
-  </top>
-
-  <!-- LEFT SIDEBAR — Suppliers highlighted -->
-  <left>
-    <VBox prefWidth="160.0" style="-fx-background-color: #2d3f55;">
-      <Label text="MANAGEMENT PORTAL"
-             style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #6b7a8d; -fx-padding: 20 15 8 15;"
-             wrapText="true" />
-      <Button text="  Dashboard" mnemonicParsing="false" onAction="#navDashboard"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Inventory" mnemonicParsing="false" onAction="#navInventory"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Categories" mnemonicParsing="false" onAction="#navCategories"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Locations" mnemonicParsing="false" onAction="#navLocations"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Reports" mnemonicParsing="false" onAction="#navReports"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Suppliers" mnemonicParsing="false" onAction="#navSuppliers"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: #3d5068; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="  Settings" mnemonicParsing="false" onAction="#navSettings"
-              prefWidth="160.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-    </VBox>
-  </left>
-
-  <!-- MAIN CONTENT — two-panel split -->
-  <center>
-    <HBox style="-fx-background-color: white;">
-
-      <!-- ── LEFT PANEL: supplier list ── -->
-      <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-padding: 28 24 24 24;" spacing="18">
-
-        <!-- Title row -->
-        <VBox spacing="4">
-          <Label text="Suppliers"
-                 style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-          <Label text="Manage institutional procurement partners and vendor contact details."
-                 style="-fx-font-size: 13px; -fx-text-fill: #6b7a8d;" />
-        </VBox>
-
-        <!-- Action buttons -->
-        <HBox spacing="10">
-          <Button text="+ ADD SUPPLIER" mnemonicParsing="false" onAction="#addSupplier" prefHeight="36.0"
-                  style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-border-color: transparent; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
-          <Button text="&#x270F;  EDIT" mnemonicParsing="false" onAction="#editSupplier" prefHeight="36.0"
-                  style="-fx-background-color: white; -fx-text-fill: #5a6a7a; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 4; -fx-border-radius: 4; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
-          <Button text="&#x1F5D1;  DELETE" mnemonicParsing="false" onAction="#deleteSupplier" prefHeight="36.0"
-                  style="-fx-background-color: white; -fx-text-fill: #e74c3c; -fx-font-size: 12px; -fx-font-weight: bold; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 4; -fx-border-radius: 4; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
-        </HBox>
-
-        <!-- Supplier table — header + rows built by controller -->
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
-                    style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 6;">
-          <VBox fx:id="vboxSupplierList" spacing="0" />
-        </ScrollPane>
-
+<BorderPane prefHeight="750.0" prefWidth="1200.0" style="-fx-background-color: #F0F2F5;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.cts.javasimsfx.SuppliersController">
+   <left>
+      <VBox prefWidth="200.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0;">
+         <padding>
+            <Insets top="24" />
+         </padding>
+         <children>
+            <VBox>
+               <padding>
+                  <Insets left="20" bottom="24" />
+               </padding>
+               <children>
+                  <Label text="SIMS" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                  <Label text="BY DEVFORGE" style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF; -fx-font-weight: bold;" />
+               </children>
+            </VBox>
+            <Separator>
+               <VBox.margin>
+                  <Insets bottom="8" />
+               </VBox.margin>
+            </Separator>
+            <Button fx:id="navDashboard" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="40.0" text="  Dashboard" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navInventory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToInventory" prefHeight="40.0" text="  Inventory" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navSuppliers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" text="  Suppliers" style="-fx-background-color: #EFF6FF; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navPurchaseOrders" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToPurchaseOrders" prefHeight="40.0" text="  Purchase Orders" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navReports" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToReports" prefHeight="40.0" text="  Reports" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navSettings" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSettings" prefHeight="40.0" text="  Settings" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+         </children>
       </VBox>
-
-      <!-- ── VERTICAL DIVIDER ── -->
-      <Separator orientation="VERTICAL" style="-fx-opacity: 0.4;" />
-
-      <!-- ── RIGHT PANEL: supplier details ── -->
-      <VBox prefWidth="420.0" style="-fx-background-color: #f8fafc;">
-
-        <!-- Scrollable detail content -->
-        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS"
-                    style="-fx-background-color: transparent; -fx-background: #f8fafc; -fx-border-color: transparent;">
-          <VBox spacing="14" style="-fx-padding: 28 24 16 24; -fx-background-color: #f8fafc;">
-
-            <!-- Section label + title -->
-            <Label text="PARTNER OVERVIEW"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-            <Label text="Supplier Details"
-                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a; -fx-padding: 0 0 4 0;" />
-
-            <!-- Company Name -->
-            <VBox spacing="5">
-              <Label text="COMPANY NAME"
-                     style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-              <Label fx:id="lblCompanyName" text=""
-                     maxWidth="1.7976931348623157E308" wrapText="true"
-                     style="-fx-background-color: #eef2f8; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 14px; -fx-text-fill: #2c3e50; -fx-padding: 10 14 10 14;" />
+   </left>
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 24 0 24;">
+         <children>
+            <Label text="Suppliers" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+            <Label fx:id="currentUserLabel" text="J. Thompson" style="-fx-font-size: 13px; -fx-text-fill: #374151;">
+               <HBox.margin>
+                  <Insets right="12" />
+               </HBox.margin>
+            </Label>
+            <Label text="👤" style="-fx-font-size: 20px;">
+               <HBox.margin>
+                  <Insets right="12" />
+               </HBox.margin>
+            </Label>
+            <Label onMouseClicked="#handleLogout" text="Logout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox spacing="16" style="-fx-background-color: #F0F2F5; -fx-padding: 24;">
+         <children>
+            <!-- Left Panel: Supplier List -->
+            <VBox style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 16 16 12 16; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;">
+                     <children>
+                        <TextField fx:id="searchField" prefHeight="36.0" prefWidth="300.0" promptText="🔍  Search suppliers..." style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="addSupplierBtn" mnemonicParsing="false" onAction="#handleAddSupplier" prefHeight="36.0" text="+ Add Supplier" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="suppliersTable" onMouseClicked="#handleTableClick" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colSupplierName" prefWidth="180.0" text="SUPPLIER NAME" />
+                        <TableColumn fx:id="colContactName" prefWidth="130.0" text="CONTACT NAME" />
+                        <TableColumn fx:id="colPhone" prefWidth="120.0" text="PHONE" />
+                        <TableColumn fx:id="colEmail" prefWidth="180.0" text="EMAIL" />
+                        <TableColumn fx:id="colEdit" prefWidth="40.0" text="" />
+                     </columns>
+                  </TableView>
+               </children>
             </VBox>
-
-            <!-- Phone + Email row -->
-            <HBox spacing="12">
-              <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="PHONE NUMBER"
-                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-                <Label fx:id="lblPhone" text=""
-                       maxWidth="1.7976931348623157E308"
-                       style="-fx-background-color: #eef2f8; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 10 14 10 14;" />
-              </VBox>
-              <VBox spacing="5" HBox.hgrow="ALWAYS">
-                <Label text="EMAIL ADDRESS"
-                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-                <Label fx:id="lblEmail" text=""
-                       maxWidth="1.7976931348623157E308"
-                       style="-fx-background-color: #eef2f8; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 12px; -fx-text-fill: #2c3e50; -fx-padding: 10 14 10 14;" />
-              </VBox>
-            </HBox>
-
-            <!-- Physical Address -->
-            <VBox spacing="5">
-              <Label text="PHYSICAL ADDRESS"
-                     style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-              <Label fx:id="lblAddress" text=""
-                     maxWidth="1.7976931348623157E308" wrapText="true"
-                     style="-fx-background-color: #eef2f8; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 10 14 16 14;" />
+            <!-- Right Panel: Detail -->
+            <VBox fx:id="detailPanel" prefWidth="380.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+               <children>
+                  <VBox style="-fx-background-color: #1E3A5F; -fx-background-radius: 10 10 0 0; -fx-padding: 20 20 20 20;">
+                     <children>
+                        <Label fx:id="detailSupplierName" text="Select a supplier" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" />
+                        <Label fx:id="detailVendorLabel" text="PREFERRED VENDOR" style="-fx-font-size: 11px; -fx-text-fill: #93C5FD; -fx-font-weight: bold;" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="16" style="-fx-padding: 20;">
+                     <children>
+                        <HBox spacing="40">
+                           <children>
+                              <VBox>
+                                 <children>
+                                    <Label text="CONTACT NAME" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" />
+                                    <Label fx:id="detailContactName" text="—" style="-fx-font-size: 14px; -fx-text-fill: #1a1a1a;" />
+                                 </children>
+                              </VBox>
+                              <VBox>
+                                 <children>
+                                    <Label text="PHONE" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" />
+                                    <Label fx:id="detailPhone" text="—" style="-fx-font-size: 14px; -fx-text-fill: #1a1a1a;" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <VBox spacing="4">
+                           <children>
+                              <Label text="EMAIL" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" />
+                              <Label fx:id="detailEmail" text="—" style="-fx-font-size: 14px; -fx-text-fill: #1a1a1a;" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="4">
+                           <children>
+                              <Label text="ADDRESS" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" />
+                              <Label fx:id="detailAddress" text="—" style="-fx-font-size: 14px; -fx-text-fill: #1a1a1a;" />
+                           </children>
+                        </VBox>
+                        <Separator />
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                           <children>
+                              <Label text="🗃" style="-fx-font-size: 14px; -fx-text-fill: #1565C0;" />
+                              <Label text="Items Supplied" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="itemsSuppliedTable" prefHeight="160.0" style="-fx-background-color: #F9FAFB;">
+                           <columns>
+                              <TableColumn fx:id="colItemName" prefWidth="140.0" text="ITEM" />
+                              <TableColumn fx:id="colItemCategory" prefWidth="120.0" text="CATEGORY" />
+                              <TableColumn fx:id="colItemQty" prefWidth="50.0" text="QTY" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+                  <Region VBox.vgrow="ALWAYS" />
+                  <Button fx:id="newPurchaseOrderBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNewPurchaseOrder" prefHeight="44.0" text="🛒  New Purchase Order" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 0 0 10 10; -fx-cursor: hand;" />
+               </children>
             </VBox>
-
-            <!-- Items Supplied -->
-            <VBox spacing="8">
-              <HBox alignment="CENTER_LEFT">
-                <Label text="ITEMS SUPPLIED"
-                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-                <Region HBox.hgrow="ALWAYS" />
-                <Label fx:id="lblItemsActive" text=""
-                       style="-fx-font-size: 11px; -fx-text-fill: #8a9ab0;" />
-              </HBox>
-              <VBox fx:id="vboxItemsSupplied" spacing="0"
-                    style="-fx-background-color: white; -fx-border-color: #dde3ed; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-radius: 6;" />
-            </VBox>
-
-          </VBox>
-        </ScrollPane>
-
-        <!-- CREATE PURCHASE ORDER — pinned to bottom -->
-        <Button text="&#x1F6D2;  CREATE PURCHASE ORDER" mnemonicParsing="false"
-                onAction="#createPurchaseOrder" prefHeight="52.0" maxWidth="1.7976931348623157E308"
-                style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" />
-
-      </VBox>
-
-    </HBox>
-  </center>
-
+         </children>
+      </HBox>
+   </center>
 </BorderPane>

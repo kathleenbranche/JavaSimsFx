@@ -1,44 +1,77 @@
 package com.cts.javasimsfx;
 
-import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
-
 public class Supplier {
 
     private int supplierId;
-    private final SimpleStringProperty name;
-    private final SimpleStringProperty phone;
-    private final SimpleStringProperty email;
-    private final SimpleStringProperty address;
+    private String supplierName;
+    private String contactName;
+    private String phone;
+    private String email;
+    private String address;
 
-    public Supplier(String name, String phone, String email, String address) {
-        this(0, name, phone, email, address);
+    public Supplier() {
     }
 
-    public Supplier(int supplierId, String name, String phone, String email, String address) {
+    public Supplier(int supplierId, String supplierName, String contactName,
+                    String phone, String email, String address) {
         this.supplierId = supplierId;
-        this.name    = new SimpleStringProperty(name);
-        this.phone   = new SimpleStringProperty(phone);
-        this.email   = new SimpleStringProperty(email);
-        this.address = new SimpleStringProperty(address);
+        this.supplierName = supplierName;
+        this.contactName = contactName;
+        this.phone = phone;
+        this.email = email;
+        this.address = address;
     }
 
-    public int getSupplierId()          { return supplierId; }
-    public void setSupplierId(int id)   { this.supplierId = id; }
+    public int getSupplierId() {
+        return supplierId;
+    }
 
-    public String getName()          { return name.get(); }
-    public void   setName(String v)  { name.set(v); }
-    public StringProperty nameProperty() { return name; }
+    public void setSupplierId(int supplierId) {
+        this.supplierId = supplierId;
+    }
 
-    public String getPhone()          { return phone.get(); }
-    public void   setPhone(String v)  { phone.set(v); }
-    public StringProperty phoneProperty() { return phone; }
+    public String getSupplierName() {
+        return supplierName;
+    }
 
-    public String getEmail()          { return email.get(); }
-    public void   setEmail(String v)  { email.set(v); }
-    public StringProperty emailProperty() { return email; }
+    public void setSupplierName(String supplierName) {
+        this.supplierName = supplierName;
+    }
 
-    public String getAddress()          { return address.get(); }
-    public void   setAddress(String v)  { address.set(v); }
-    public StringProperty addressProperty() { return address; }
+    public String getContactName() {
+        return contactName;
+    }
+
+    public void setContactName(String contactName) {
+        this.contactName = contactName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    @Override
+    public String toString() {
+        return supplierName;
+    }
 }

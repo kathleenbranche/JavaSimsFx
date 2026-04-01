@@ -1,221 +1,235 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="850.0" prefWidth="1220.0"
-            style="-fx-background-color: #f0f4f8;"
-            xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.cts.javasimsfx.SettingsController">
-
-  <!-- TOP NAV BAR -->
-  <top>
-    <HBox alignment="CENTER_LEFT" prefHeight="55.0"
-          style="-fx-background-color: #1e2a3a; -fx-padding: 0 20 0 20;">
-      <Label text="The Institutional Ledger"
-             style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;" />
-      <Region HBox.hgrow="ALWAYS" />
-      <Label text="Admin"
-             style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: white; -fx-padding: 0 8 0 8;" />
-      <Button mnemonicParsing="false" onAction="#logout" text="&#x23FB;"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 16px; -fx-cursor: hand; -fx-border-color: transparent; -fx-padding: 5 5 5 5;" />
-    </HBox>
-  </top>
-
-  <!-- LEFT SIDEBAR — Settings highlighted -->
-  <left>
-    <VBox prefWidth="185.0" style="-fx-background-color: #2d3f55;">
-      <Label text="MANAGEMENT PORTAL"
-             style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #6b7a8d; -fx-padding: 20 15 8 15;"
-             wrapText="true" />
-      <Button text="&#x229E;  Dashboard" mnemonicParsing="false" onAction="#navDashboard"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="&#x25A3;  Inventory" mnemonicParsing="false" onAction="#navInventory"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="&#x25C8;  Categories" mnemonicParsing="false" onAction="#navCategories"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="&#x2299;  Locations" mnemonicParsing="false" onAction="#navLocations"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="&#x2630;  Reports" mnemonicParsing="false" onAction="#navReports"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="&#x25B7;  Suppliers" mnemonicParsing="false" onAction="#navSuppliers"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: transparent; -fx-text-fill: #aab4c4; -fx-font-size: 13px; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-      <Button text="&#x2699;  Settings" mnemonicParsing="false" onAction="#navSettings"
-              prefWidth="185.0" prefHeight="42.0"
-              style="-fx-background-color: #3d5068; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 0 0 0 14; -fx-cursor: hand; -fx-border-color: transparent;" />
-    </VBox>
-  </left>
-
-  <!-- MAIN CONTENT -->
-  <center>
-    <ScrollPane fitToWidth="true"
-                style="-fx-background-color: transparent; -fx-background: #f0f4f8; -fx-border-color: transparent;">
-      <VBox spacing="24" style="-fx-padding: 36 40 36 40; -fx-background-color: #f0f4f8;">
-
-        <!-- Page title -->
-        <VBox spacing="6">
-          <Label text="School Inventory Management System &#x2014; Settings"
-                 style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-          <Label text="Configure your administrative profile and security preferences."
-                 style="-fx-font-size: 13px; -fx-text-fill: #6b7a8d;" />
-        </VBox>
-
-        <!-- ── Profile Card ── -->
-        <VBox spacing="18"
-              style="-fx-background-color: white; -fx-padding: 24 28 24 24;
-                     -fx-border-color: transparent transparent transparent #1e3a5f;
-                     -fx-border-width: 0 0 0 4;">
-
-          <!-- Section header -->
-          <Label text="&#x25CF;  Profile"
-                 style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-
-          <HBox spacing="20" alignment="CENTER_LEFT">
-
-            <!-- Name + Email fields -->
-            <VBox spacing="14" HBox.hgrow="ALWAYS">
-              <VBox spacing="5">
-                <Label text="NAME"
-                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-                <TextField fx:id="txtName" editable="false" maxWidth="1.7976931348623157E308"
-                           style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                  -fx-background-radius: 6; -fx-border-radius: 6;
-                                  -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-              </VBox>
-              <VBox spacing="5">
-                <Label text="EMAIL"
-                       style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-                <TextField fx:id="txtEmail" editable="false" maxWidth="1.7976931348623157E308"
-                           style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                  -fx-background-radius: 6; -fx-border-radius: 6;
-                                  -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-              </VBox>
+<BorderPane prefHeight="750.0" prefWidth="1200.0" style="-fx-background-color: #F0F2F5;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.cts.javasimsfx.SettingsController">
+   <left>
+      <VBox prefWidth="200.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0;">
+         <padding>
+            <Insets top="24" />
+         </padding>
+         <children>
+            <VBox>
+               <padding>
+                  <Insets left="20" bottom="24" />
+               </padding>
+               <children>
+                  <Label text="SIMS" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                  <Label text="BY DEVFORGE" style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF; -fx-font-weight: bold;" />
+               </children>
             </VBox>
-
-            <!-- Edit Profile button (right-aligned, vertically centered) -->
-            <Button text="&#x270F;  Edit Profile" mnemonicParsing="false" onAction="#editProfile"
-                    style="-fx-background-color: #e8ecf1; -fx-text-fill: #3a5075;
-                           -fx-font-size: 13px; -fx-font-weight: bold;
-                           -fx-border-color: #c0c8d4; -fx-border-width: 1;
-                           -fx-background-radius: 6; -fx-border-radius: 6;
-                           -fx-padding: 10 20 10 20; -fx-cursor: hand;" />
-          </HBox>
-        </VBox>
-
-        <!-- ── Change Password Card ── -->
-        <VBox spacing="18"
-              style="-fx-background-color: white; -fx-padding: 24 28 24 24;
-                     -fx-border-color: transparent transparent transparent #1e3a5f;
-                     -fx-border-width: 0 0 0 4;">
-
-          <!-- Section header -->
-          <Label text="&#x21BB;  Change Password"
-                 style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e2a3a;" />
-
-          <!-- Current Password -->
-          <VBox spacing="6">
-            <Label text="CURRENT PASSWORD"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-            <HBox spacing="12" alignment="CENTER_LEFT">
-              <StackPane HBox.hgrow="ALWAYS">
-                <PasswordField fx:id="pwdCurrent" maxWidth="1.7976931348623157E308"
-                               style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                      -fx-background-radius: 6; -fx-border-radius: 6;
-                                      -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-                <TextField fx:id="txtCurrentVisible" maxWidth="1.7976931348623157E308" visible="false"
-                           style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                  -fx-background-radius: 6; -fx-border-radius: 6;
-                                  -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-              </StackPane>
-              <CheckBox fx:id="chkShowCurrent" text="Show" onAction="#toggleShowCurrent"
-                        style="-fx-text-fill: #5a6a7a; -fx-font-size: 12px;" />
-            </HBox>
-          </VBox>
-
-          <!-- New Password -->
-          <VBox spacing="6">
-            <Label text="NEW PASSWORD"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-            <HBox spacing="12" alignment="CENTER_LEFT">
-              <StackPane HBox.hgrow="ALWAYS">
-                <PasswordField fx:id="pwdNew" maxWidth="1.7976931348623157E308"
-                               promptText="Enter new password"
-                               style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                      -fx-background-radius: 6; -fx-border-radius: 6;
-                                      -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-                <TextField fx:id="txtNewVisible" maxWidth="1.7976931348623157E308" visible="false"
-                           promptText="Enter new password"
-                           style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                  -fx-background-radius: 6; -fx-border-radius: 6;
-                                  -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-              </StackPane>
-              <CheckBox fx:id="chkShowNew" text="Show" onAction="#toggleShowNew"
-                        style="-fx-text-fill: #5a6a7a; -fx-font-size: 12px;" />
-            </HBox>
-          </VBox>
-
-          <!-- Confirm Password -->
-          <VBox spacing="6">
-            <Label text="CONFIRM PASSWORD"
-                   style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" />
-            <HBox spacing="12" alignment="CENTER_LEFT">
-              <StackPane HBox.hgrow="ALWAYS">
-                <PasswordField fx:id="pwdConfirm" maxWidth="1.7976931348623157E308"
-                               promptText="Confirm new password"
-                               style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                      -fx-background-radius: 6; -fx-border-radius: 6;
-                                      -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-                <TextField fx:id="txtConfirmVisible" maxWidth="1.7976931348623157E308" visible="false"
-                           promptText="Confirm new password"
-                           style="-fx-background-color: #e8ecf1; -fx-border-color: #d0d7e2; -fx-border-width: 1;
-                                  -fx-background-radius: 6; -fx-border-radius: 6;
-                                  -fx-font-size: 13px; -fx-text-fill: #2c3e50; -fx-padding: 9 12 9 12;" />
-              </StackPane>
-              <CheckBox fx:id="chkShowConfirm" text="Show" onAction="#toggleShowConfirm"
-                        style="-fx-text-fill: #5a6a7a; -fx-font-size: 12px;" />
-            </HBox>
-          </VBox>
-
-          <!-- Status message + Save button -->
-          <VBox spacing="10">
-            <Label fx:id="lblStatus" text=""
-                   style="-fx-font-size: 12px; -fx-text-fill: #e74c3c;" />
-            <Button text="Save Changes" mnemonicParsing="false" onAction="#saveChanges"
-                    prefHeight="40.0"
-                    style="-fx-background-color: #3a5075; -fx-text-fill: white;
-                           -fx-font-size: 13px; -fx-font-weight: bold;
-                           -fx-background-radius: 6; -fx-border-color: transparent;
-                           -fx-padding: 0 28 0 28; -fx-cursor: hand;" />
-          </VBox>
-        </VBox>
-
-        <!-- ── Logout button ── -->
-        <Button text="&#x2192;  Logout of Administrative Session"
-                mnemonicParsing="false" onAction="#logout"
-                maxWidth="1.7976931348623157E308" prefHeight="52.0"
-                style="-fx-background-color: #c0392b; -fx-text-fill: white;
-                       -fx-font-size: 14px; -fx-font-weight: bold;
-                       -fx-background-radius: 6; -fx-border-color: transparent;
-                       -fx-cursor: hand;" />
-
+            <Separator>
+               <VBox.margin>
+                  <Insets bottom="8" />
+               </VBox.margin>
+            </Separator>
+            <Button fx:id="navDashboard" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="40.0" text="  Dashboard" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navInventory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToInventory" prefHeight="40.0" text="  Inventory" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navSuppliers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSuppliers" prefHeight="40.0" text="  Suppliers" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navPurchaseOrders" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToPurchaseOrders" prefHeight="40.0" text="  Purchase Orders" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navReports" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToReports" prefHeight="40.0" text="  Reports" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+            <Button fx:id="navSettings" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" text="  Settings" style="-fx-background-color: #EFF6FF; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+               <padding>
+                  <Insets left="20" />
+               </padding>
+            </Button>
+         </children>
       </VBox>
-    </ScrollPane>
-  </center>
-
+   </left>
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 24 0 24;">
+         <children>
+            <Label text="Settings" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+            <Label onMouseClicked="#handleLogout" text="→ Logout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;">
+               <HBox.margin>
+                  <Insets right="12" />
+               </HBox.margin>
+            </Label>
+            <Label text="👤" style="-fx-font-size: 24px;" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+         <content>
+            <VBox spacing="16" style="-fx-padding: 24; -fx-background-color: #F0F2F5;">
+               <children>
+                  <!-- Section 1: Profile + Security -->
+                  <HBox alignment="TOP_LEFT" spacing="16">
+                     <children>
+                        <!-- Profile Information -->
+                        <VBox spacing="0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                           <children>
+                              <!-- Profile Header -->
+                              <HBox alignment="CENTER_LEFT" spacing="12">
+                                 <children>
+                                    <Label text="👤" style="-fx-font-size: 28px; -fx-text-fill: #1565C0; -fx-background-color: #EFF6FF; -fx-background-radius: 50; -fx-padding: 8;" />
+                                    <VBox HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label text="Profile Information" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                                          <Label text="Manage your personal account details" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" />
+                                       </children>
+                                    </VBox>
+                                    <Label fx:id="roleBadge" text="ADMIN" style="-fx-background-color: #F3F4F6; -fx-text-fill: #374151; -fx-font-size: 12px; -fx-font-weight: bold; -fx-background-radius: 20; -fx-padding: 4 12 4 12;" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets bottom="20" />
+                                 </VBox.margin>
+                              </HBox>
+                              <!-- Profile Fields -->
+                              <GridPane hgap="16" vgap="16">
+                                 <columnConstraints>
+                                    <ColumnConstraints percentWidth="50.0" />
+                                    <ColumnConstraints percentWidth="50.0" />
+                                 </columnConstraints>
+                                 <VBox GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                       <Label text="FULL NAME" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                                          <VBox.margin>
+                                             <Insets bottom="6" />
+                                          </VBox.margin>
+                                       </Label>
+                                       <TextField fx:id="fullNameField" editable="false" prefHeight="38.0" prefWidth="220.0" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" />
+                                    </children>
+                                 </VBox>
+                                 <VBox GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                       <Label text="EMAIL ADDRESS" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                                          <VBox.margin>
+                                             <Insets bottom="6" />
+                                          </VBox.margin>
+                                       </Label>
+                                       <TextField fx:id="emailField" editable="false" prefHeight="38.0" prefWidth="220.0" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" />
+                                    </children>
+                                 </VBox>
+                                 <VBox.margin>
+                                    <Insets bottom="20" />
+                                 </VBox.margin>
+                              </GridPane>
+                              <!-- Profile Actions -->
+                              <HBox alignment="CENTER_RIGHT" spacing="12">
+                                 <children>
+                                    <Hyperlink fx:id="editProfileLink" onAction="#handleEditProfile" text="Edit" style="-fx-font-size: 13px; -fx-text-fill: #1565C0; -fx-border-color: transparent;" />
+                                    <Button fx:id="saveProfileBtn" managed="false" mnemonicParsing="false" onAction="#handleSaveProfile" prefHeight="36.0" text="Save Changes" visible="false" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 20 0 20; -fx-cursor: hand;" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <!-- Security -->
+                        <VBox prefWidth="340.0" spacing="16" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10">
+                                 <children>
+                                    <Label text="🛡" style="-fx-font-size: 20px; -fx-text-fill: #1565C0;" />
+                                    <Label text="Security" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                                 </children>
+                              </HBox>
+                              <VBox spacing="12">
+                                 <children>
+                                    <Label text="CURRENT PASSWORD" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;" />
+                                    <PasswordField fx:id="currentPasswordField" prefHeight="38.0" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" />
+                                    <Label text="NEW PASSWORD" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;" />
+                                    <PasswordField fx:id="newPasswordField" prefHeight="38.0" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" />
+                                    <Label text="CONFIRM NEW PASSWORD" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;" />
+                                    <PasswordField fx:id="confirmNewPasswordField" prefHeight="38.0" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" />
+                                    <Label fx:id="passwordErrorLabel" managed="false" text="Passwords do not match" visible="false" style="-fx-text-fill: #DC2626; -fx-font-size: 12px;" />
+                                 </children>
+                              </VBox>
+                              <Button fx:id="updatePasswordBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleUpdatePassword" prefHeight="40.0" text="Update Password" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <!-- Section 2: System Preferences -->
+                  <VBox spacing="20" style="-fx-background-color: white; -fx-background-radius: 12; -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                           <children>
+                              <Label text="🔄" style="-fx-font-size: 24px; -fx-text-fill: #F59E0B;" />
+                              <VBox>
+                                 <children>
+                                    <Label text="System Preferences" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+                                    <Label text="Manage global taxonomies and locations" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="TOP_LEFT" spacing="40">
+                           <children>
+                              <!-- Categories -->
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label text="MANAGE CATEGORIES" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #374151;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                                          <Hyperlink fx:id="addCategoryLink" onAction="#handleAddCategory" text="+ Add New" style="-fx-font-size: 12px; -fx-text-fill: #1565C0; -fx-border-color: transparent;" />
+                                       </children>
+                                    </HBox>
+                                    <FlowPane fx:id="categoriesFlowPane" hgap="8.0" style="-fx-padding: 4 0 4 0;" vgap="8.0">
+                                       <VBox.margin>
+                                          <Insets top="12" />
+                                       </VBox.margin>
+                                    </FlowPane>
+                                 </children>
+                              </VBox>
+                              <!-- Locations -->
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <HBox alignment="CENTER_LEFT">
+                                       <children>
+                                          <Label text="MANAGE LOCATIONS" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #374151;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                                          <Hyperlink fx:id="addLocationLink" onAction="#handleAddLocation" text="+ Add New" style="-fx-font-size: 12px; -fx-text-fill: #1565C0; -fx-border-color: transparent;" />
+                                       </children>
+                                    </HBox>
+                                    <FlowPane fx:id="locationsFlowPane" hgap="8.0" style="-fx-padding: 4 0 4 0;" vgap="8.0">
+                                       <VBox.margin>
+                                          <Insets top="12" />
+                                       </VBox.margin>
+                                    </FlowPane>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <!-- Section 3: Logout Button -->
+                  <Button fx:id="logoutBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" prefHeight="52.0" text="→  Logout" style="-fx-background-color: #DC2626; -fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </center>
 </BorderPane>

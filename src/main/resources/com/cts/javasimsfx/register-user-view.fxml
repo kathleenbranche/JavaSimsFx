@@ -1,80 +1,147 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="TOP_CENTER" prefHeight="750.0" prefWidth="1100.0" spacing="16" style="-fx-background-color: #e8ecf1; -fx-padding: 30 0 20 0;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cts.javasimsfx.RegisterUserController">
-
-  <!-- CARD -->
-  <VBox maxWidth="420.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 14, 0, 0, 3);">
-
-    <!-- Card Header (dark navy) -->
-    <HBox alignment="CENTER_LEFT" prefHeight="82.0" style="-fx-background-color: #1e3a5f; -fx-padding: 0 28 0 28; -fx-background-radius: 8 8 0 0;">
-      <Label style="-fx-font-size: 24px; -fx-text-fill: white; -fx-padding: 0 12 0 0;" text="🏛" />
-      <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;" text="Ontario High School" />
-    </HBox>
-
-    <!-- Form Body -->
-    <VBox style="-fx-padding: 26 32 22 32;">
-
-      <!-- Title -->
-      <Label alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1e3a5f; -fx-padding: 0 0 6 0;" text="Create Account" />
-      <Label alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 12px; -fx-text-fill: #6b7a8d; -fx-padding: 0 0 20 0;" text="Enter administrative credentials to proceed" />
-
-      <!-- FULL NAME -->
-      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 0 0 6 0;" text="FULL NAME*" />
-      <HBox alignment="CENTER_LEFT" prefHeight="48.0" style="-fx-background-color: #e8ecf1; -fx-background-radius: 6; -fx-padding: 0 14 0 14;">
-        <Label style="-fx-font-size: 14px; -fx-text-fill: #8a9ab0; -fx-padding: 0 10 0 0;" text="👤" />
-        <TextField fx:id="tBoxFullName" promptText="Johnathan Doe" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px; -fx-text-fill: #2c3e50;" HBox.hgrow="ALWAYS" />
-      </HBox>
-
-      <!-- EMAIL ADDRESS -->
-      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 14 0 6 0;" text="EMAIL ADDRESS*" />
-      <HBox alignment="CENTER_LEFT" prefHeight="48.0" style="-fx-background-color: #e8ecf1; -fx-background-radius: 6; -fx-padding: 0 14 0 14;">
-        <Label style="-fx-font-size: 14px; -fx-text-fill: #8a9ab0; -fx-padding: 0 10 0 0;" text="✉" />
-        <TextField fx:id="tBoxEmail" promptText="admin@institution.edu" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px; -fx-text-fill: #2c3e50;" HBox.hgrow="ALWAYS" />
-      </HBox>
-
-      <!-- PASSWORD -->
-      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 14 0 6 0;" text="PASSWORD*" />
-      <HBox alignment="CENTER_LEFT" prefHeight="48.0" style="-fx-background-color: #e8ecf1; -fx-background-radius: 6; -fx-padding: 0 14 0 14;">
-        <Label style="-fx-font-size: 14px; -fx-text-fill: #8a9ab0; -fx-padding: 0 10 0 0;" text="🔒" />
-        <PasswordField fx:id="tBoxPassword" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
-      </HBox>
-
-      <!-- CONFIRM PASSWORD -->
-      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 14 0 6 0;" text="CONFIRM PASSWORD*" />
-      <HBox alignment="CENTER_LEFT" prefHeight="48.0" style="-fx-background-color: #e8ecf1; -fx-background-radius: 6; -fx-padding: 0 14 0 14;">
-        <Label style="-fx-font-size: 14px; -fx-text-fill: #8a9ab0; -fx-padding: 0 10 0 0;" text="🛡" />
-        <PasswordField fx:id="tBoxConfirmPassword" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
-      </HBox>
-
-      <!-- Status / Error Label -->
-      <Label fx:id="lblStatus" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 12px; -fx-padding: 12 0 4 0;" wrapText="true" />
-
-      <!-- Register Button -->
-      <Button fx:id="btnRegister" maxWidth="Infinity" mnemonicParsing="false" onAction="#registerUser" prefHeight="46.0" style="-fx-background-color: #1e3a5f; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand; -fx-border-color: transparent;" text="Register  →" />
-
-      <!-- Back to Login -->
-      <Hyperlink fx:id="lnkBackToLogin" alignment="CENTER" focusTraversable="false" maxWidth="Infinity" onAction="#backToLogin" style="-fx-font-size: 13px; -fx-text-fill: #2980b9; -fx-border-color: transparent; -fx-padding: 14 0 0 0;" text="Already have an account? Back to Login" />
-    </VBox>
-
-    <!-- Card Footer -->
-    <HBox alignment="CENTER_LEFT" prefHeight="42.0" style="-fx-background-color: #f4f6f8; -fx-padding: 0 24 0 24; -fx-background-radius: 0 0 8 8; -fx-border-color: #e4e9f0 transparent transparent transparent; -fx-border-width: 1 0 0 0;">
-      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" text="© 2026 ONTARIO HIGH SCHOOL" />
-      <Region HBox.hgrow="ALWAYS" />
-      <Label style="-fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: #8a9ab0;" text="V2.4.0-STABLE" />
-    </HBox>
-
-  </VBox>
-
-  <!-- Disclaimer below card -->
-  <Label alignment="CENTER" maxWidth="420.0" style="-fx-font-size: 12px; -fx-text-fill: #8a9ab0; -fx-text-alignment: CENTER;" text="Unauthorized access to school inventory records is strictly prohibited under institutional policy." textAlignment="CENTER" wrapText="true" />
-
-</VBox>
+<StackPane prefHeight="660.0" prefWidth="900.0" style="-fx-background-color: #E8EDF2;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.cts.javasimsfx.RegisterUserController">
+   <children>
+      <VBox alignment="TOP_CENTER" maxWidth="460.0" prefWidth="460.0" style="-fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 20, 0, 0, 4); -fx-padding: 40 48 32 48;">
+         <children>
+            <HBox alignment="CENTER">
+               <children>
+                  <Label text="SIMS" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="4" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER">
+               <children>
+                  <Label text="School Inventory Management System" style="-fx-font-size: 13px; -fx-text-fill: #666666;" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="2" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER">
+               <children>
+                  <Label text="BY DEVFORGE" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #1565C0;" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="24" />
+               </VBox.margin>
+            </HBox>
+            <Label text="FULL NAME" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+               <VBox.margin>
+                  <Insets bottom="6" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="fullNameField" prefWidth="364.0" promptText="Jonathan Thompson" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 14 10 14; -fx-font-size: 14px;">
+               <VBox.margin>
+                  <Insets bottom="4" />
+               </VBox.margin>
+            </TextField>
+            <Label fx:id="fullNameError" managed="false" text="Full name is required." style="-fx-text-fill: #D32F2F; -fx-font-size: 11px;" visible="false">
+               <VBox.margin>
+                  <Insets bottom="10" />
+               </VBox.margin>
+            </Label>
+            <Label text="EMAIL ADDRESS" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+               <VBox.margin>
+                  <Insets bottom="6" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="emailField" prefWidth="364.0" promptText="j.thompson@school.edu" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 14 10 14; -fx-font-size: 14px;">
+               <VBox.margin>
+                  <Insets bottom="4" />
+               </VBox.margin>
+            </TextField>
+            <Label fx:id="emailError" managed="false" text="Enter a valid email address." style="-fx-text-fill: #D32F2F; -fx-font-size: 11px;" visible="false">
+               <VBox.margin>
+                  <Insets bottom="10" />
+               </VBox.margin>
+            </Label>
+            <HBox spacing="12">
+               <children>
+                  <VBox HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="USERNAME" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                           <VBox.margin>
+                              <Insets bottom="6" />
+                           </VBox.margin>
+                        </Label>
+                        <TextField fx:id="usernameField" promptText="jthompson" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 14 10 14; -fx-font-size: 14px;" />
+                        <Label fx:id="usernameError" managed="false" text="Username is required." style="-fx-text-fill: #D32F2F; -fx-font-size: 11px;" visible="false" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label text="ROLE" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+                           <VBox.margin>
+                              <Insets bottom="6" />
+                           </VBox.margin>
+                        </Label>
+                        <ComboBox fx:id="roleComboBox" maxWidth="1.7976931348623157E308" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 14px;" />
+                     </children>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="4" />
+               </VBox.margin>
+            </HBox>
+            <Label text="PASSWORD" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+               <VBox.margin>
+                  <Insets bottom="6" />
+               </VBox.margin>
+            </Label>
+            <PasswordField fx:id="passwordField" prefWidth="364.0" promptText="••••••••" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 14 10 14; -fx-font-size: 14px;">
+               <VBox.margin>
+                  <Insets bottom="4" />
+               </VBox.margin>
+            </PasswordField>
+            <Label fx:id="passwordError" managed="false" text="Password must be at least 6 characters." style="-fx-text-fill: #D32F2F; -fx-font-size: 11px;" visible="false">
+               <VBox.margin>
+                  <Insets bottom="10" />
+               </VBox.margin>
+            </Label>
+            <Label text="CONFIRM PASSWORD" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
+               <VBox.margin>
+                  <Insets bottom="6" />
+               </VBox.margin>
+            </Label>
+            <PasswordField fx:id="confirmPasswordField" prefWidth="364.0" promptText="••••••••" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 14 10 14; -fx-font-size: 14px;">
+               <VBox.margin>
+                  <Insets bottom="4" />
+               </VBox.margin>
+            </PasswordField>
+            <Label fx:id="confirmPasswordError" managed="false" text="Passwords do not match." style="-fx-text-fill: #D32F2F; -fx-font-size: 11px;" visible="false">
+               <VBox.margin>
+                  <Insets bottom="20" />
+               </VBox.margin>
+            </Label>
+            <Button fx:id="registerBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegister" prefHeight="42.0" text="Register" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;">
+               <VBox.margin>
+                  <Insets bottom="20" />
+               </VBox.margin>
+            </Button>
+            <HBox alignment="CENTER" spacing="4">
+               <children>
+                  <Label text="Already have an account?" style="-fx-font-size: 13px; -fx-text-fill: #444444;" />
+                  <Hyperlink fx:id="backToLoginLink" onAction="#goToLogin" text="Back to Login" style="-fx-font-size: 13px; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-border-color: transparent;" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="16" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>
