@@ -15,6 +15,14 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Controller for the login screen. Handles user authentication
+ * by validating credentials against the database via UserDAO,
+ * and navigates to the dashboard on successful login.
+ *
+ * @author Kathleen Branche, Nathania
+ * @version 1.0
+ */
 public class LoginController implements Initializable {
 
     @FXML
@@ -29,14 +37,23 @@ public class LoginController implements Initializable {
     @FXML
     private Label errorLabel;
 
+    // Initializes the login form and sets up field change listeners
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        loginBtn.disableProperty().bind(
-                usernameField.textProperty().isEmpty()
-                        .or(passwordField.textProperty().isEmpty())
+        usernameField.textProperty().addListener((obs, oldVal, newVal) -> updateLoginButton());
+        passwordField.textProperty().addListener((obs, oldVal, newVal) -> updateLoginButton());
+        updateLoginButton();
+    }
+
+    // Enables or disables the login button based on field content
+    private void updateLoginButton() {
+        loginBtn.setDisable(
+                usernameField.getText().trim().isEmpty()
+                        || passwordField.getText().isEmpty()
         );
     }
 
+    // Validates credentials and navigates to dashboard on success
     @FXML
     private void handleLogin() throws IOException {
         String username = usernameField.getText().trim();
@@ -61,6 +78,7 @@ public class LoginController implements Initializable {
         }
     }
 
+    // Navigates to the user registration screen
     @FXML
     private void goToRegister() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass()

@@ -44,84 +44,106 @@ public class ItemDAO {
         return item;
     }
 
-    public List<Item> getAllItems() {
-        List<Item> items = new ArrayList<>();
+    public ArrayList<Item> getAllItems() {
+        ArrayList<Item> items = new ArrayList<>();
         String sql = BASE_QUERY + " ORDER BY i.item_name ASC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
             while (rs.next()) {
                 items.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return items;
     }
 
-    public List<Item> searchItems(String keyword) {
-        List<Item> items = new ArrayList<>();
+    public ArrayList<Item> searchItems(String keyword) {
+        ArrayList<Item> items = new ArrayList<>();
         String sql = BASE_QUERY + " WHERE i.item_name LIKE ? OR i.barcode LIKE ? ORDER BY i.item_name ASC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             String pattern = "%" + keyword + "%";
             ps.setString(1, pattern);
             ps.setString(2, pattern);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    items.add(mapResultSet(rs));
-                }
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                items.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return items;
     }
 
-    public List<Item> filterByCategory(int categoryId) {
-        List<Item> items = new ArrayList<>();
+    public ArrayList<Item> filterByCategory(int categoryId) {
+        ArrayList<Item> items = new ArrayList<>();
         String sql = BASE_QUERY + " WHERE i.category_id = ? ORDER BY i.item_name ASC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setInt(1, categoryId);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    items.add(mapResultSet(rs));
-                }
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                items.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return items;
     }
 
-    public List<Item> filterByCondition(String condition) {
-        List<Item> items = new ArrayList<>();
+    public ArrayList<Item> filterByCondition(String condition) {
+        ArrayList<Item> items = new ArrayList<>();
         String sql = BASE_QUERY + " WHERE i.item_condition = ? ORDER BY i.item_name ASC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setString(1, condition);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    items.add(mapResultSet(rs));
-                }
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                items.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return items;
@@ -132,9 +154,11 @@ public class ItemDAO {
                 "item_condition, barcode, category_id, location_id, supplier_id, added_by) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setString(1, item.getItemName());
             ps.setString(2, item.getDescription());
             ps.setInt(3, item.getQuantity());
@@ -149,6 +173,9 @@ public class ItemDAO {
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return false;
@@ -159,9 +186,11 @@ public class ItemDAO {
                 "low_stock_threshold=?, item_condition=?, barcode=?, " +
                 "category_id=?, location_id=?, supplier_id=? WHERE item_id=?";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setString(1, item.getItemName());
             ps.setString(2, item.getDescription());
             ps.setInt(3, item.getQuantity());
@@ -176,6 +205,9 @@ public class ItemDAO {
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return false;
@@ -184,31 +216,43 @@ public class ItemDAO {
     public boolean deleteItem(int itemId) {
         String sql = "DELETE FROM items WHERE item_id = ?";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setInt(1, itemId);
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return false;
     }
 
-    public List<String> getAllCategories() {
-        List<String> categories = new ArrayList<>();
+    public ArrayList<String> getAllCategories() {
+        ArrayList<String> categories = new ArrayList<>();
         String sql = "SELECT category_name FROM categories ORDER BY category_name ASC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
             while (rs.next()) {
                 categories.add(rs.getString("category_name"));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return categories;

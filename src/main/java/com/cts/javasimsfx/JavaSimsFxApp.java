@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -18,6 +19,7 @@ public class JavaSimsFxApp extends Application {
 
         Scene scene = new Scene(root, 900, 600);
         stage.setTitle("SIMS - School Inventory Management System");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/img/devforge_logo.png")));
         stage.setScene(scene);
         stage.show();
     }

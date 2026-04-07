@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -18,20 +19,32 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextInputDialog;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
-import java.util.Optional;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
-import java.util.stream.Collectors;
 
-public class InventoryController implements Initializable {
+/**
+ * Controller for the inventory management screen. Displays all items
+ * in a searchable, filterable TableView with edit/delete actions,
+ * low stock highlighting, and condition badges.
+ *
+ * @author Kathleen Branche, Nathania
+ * @version 1.0
+ */
+public class InventoryController extends BaseController implements Initializable {
+
+    // Returns the inventory table node for stage resolution
+    @Override
+    protected Node getStageNode() { return inventoryTable; }
+
+    // Returns the page title for polymorphic identification
+    @Override
+    protected String getPageTitle() { return "Inventory"; }
 
     @FXML
     private TextField searchField;
@@ -78,12 +91,25 @@ public class InventoryController implements Initializable {
     @FXML
     private Label statusLabel;
 
+    @FXML
+    private Button navInventory;
+
+    @FXML
+    private Button navSuppliers;
+
+    @FXML
+    private Button navPurchaseOrders;
+
     private ObservableList<Item> itemList = FXCollections.observableArrayList();
     private ItemDAO itemDAO = new ItemDAO();
 
+    // Sets up table columns, cell factories, filters, and loads data
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        printPageInfo();
+        applyRoleRestrictions();
         // 1. Set up table columns
+        inventoryTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         colItemName.setCellValueFactory(new PropertyValueFactory<>("itemName"));
         colCategory.setCellValueFactory(new PropertyValueFactory<>("categoryName"));
         colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
@@ -99,8 +125,10 @@ public class InventoryController implements Initializable {
             private final HBox hbox = new HBox(8, editBtn, deleteBtn);
 
             {
-                editBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #1565C0; -fx-font-size: 16px; -fx-cursor: hand;");
-                deleteBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: #DC2626; -fx-font-size: 16px; -fx-cursor: hand;");
+                editBtn.setStyle(
+                        "-fx-background-color: transparent; -fx-text-fill: #1565C0; -fx-font-size: 16px; -fx-cursor: hand;");
+                deleteBtn.setStyle(
+                        "-fx-background-color: transparent; -fx-text-fill: #DC2626; -fx-font-size: 16px; -fx-cursor: hand;");
                 hbox.setAlignment(Pos.CENTER);
 
                 editBtn.setOnAction(event -> {
@@ -212,13 +240,13 @@ public class InventoryController implements Initializable {
         });
 
         // 6. Populate category filter
-        List<String> categories = itemDAO.getAllCategories();
+        ArrayList<String> categories = itemDAO.getAllCategories();
         categories.add(0, "All Categories");
         categoryFilter.setItems(FXCollections.observableArrayList(categories));
         categoryFilter.setValue("All Categories");
 
         // 7. Populate condition filter
-        List<String> conditions = new java.util.ArrayList<>(itemDAO.getAllConditions());
+        ArrayList<String> conditions = new ArrayList<>(itemDAO.getAllConditions());
         conditions.add(0, "Any Condition");
         conditionFilter.setItems(FXCollections.observableArrayList(conditions));
         conditionFilter.setValue("Any Condition");
@@ -236,6 +264,20 @@ public class InventoryController implements Initializable {
         loadItems();
     }
 
+    // Hides inventory features for Guest role users
+    private void applyRoleRestrictions() {
+        User currentUser = SessionManager.getCurrentUser();
+        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
+            navInventory.setVisible(false);
+            navInventory.setManaged(false);
+            navSuppliers.setVisible(false);
+            navSuppliers.setManaged(false);
+            navPurchaseOrders.setVisible(false);
+            navPurchaseOrders.setManaged(false);
+        }
+    }
+
+    // Fetches all items from the database and refreshes the table
     private void loadItems() {
         itemList.clear();
         itemList.addAll(itemDAO.getAllItems());
@@ -243,43 +285,47 @@ public class InventoryController implements Initializable {
         updateStatusLabel();
     }
 
+    // Filters the item list by search text, category, and condition
     private void applyFilters() {
         String search = searchField.getText() != null ? searchField.getText().trim().toLowerCase() : "";
         String category = categoryFilter.getValue();
         String condition = conditionFilter.getValue();
 
-        List<Item> filtered = itemList.stream()
-                .filter(item -> {
-                    if (!search.isEmpty()) {
-                        String name = item.getItemName() != null ? item.getItemName().toLowerCase() : "";
-                        String barcode = item.getBarcode() != null ? item.getBarcode().toLowerCase() : "";
-                        return name.contains(search) || barcode.contains(search);
-                    }
-                    return true;
-                })
-                .filter(item -> {
-                    if (category != null && !"All Categories".equals(category)) {
-                        return category.equals(item.getCategoryName());
-                    }
-                    return true;
-                })
-                .filter(item -> {
-                    if (condition != null && !"Any Condition".equals(condition)) {
-                        return condition.equals(item.getItemCondition());
-                    }
-                    return true;
-                })
-                .collect(Collectors.toList());
+        ArrayList<Item> filtered = new ArrayList<>();
+        for (Item item : itemList) {
+            boolean matchesSearch = true;
+            if (!search.isEmpty()) {
+                String name = item.getItemName() != null ? item.getItemName().toLowerCase() : "";
+                String barcode = item.getBarcode() != null ? item.getBarcode().toLowerCase() : "";
+                matchesSearch = name.contains(search) || barcode.contains(search);
+            }
+
+            boolean matchesCategory = true;
+            if (category != null && !"All Categories".equals(category)) {
+                matchesCategory = category.equals(item.getCategoryName());
+            }
+
+            boolean matchesCondition = true;
+            if (condition != null && !"Any Condition".equals(condition)) {
+                matchesCondition = condition.equals(item.getItemCondition());
+            }
+
+            if (matchesSearch && matchesCategory && matchesCondition) {
+                filtered.add(item);
+            }
+        }
 
         inventoryTable.setItems(FXCollections.observableArrayList(filtered));
         updateStatusLabel();
     }
 
+    // Updates the status bar with the current item count
     private void updateStatusLabel() {
         statusLabel.setText("Showing " + inventoryTable.getItems().size() +
                 " of " + itemList.size() + " items");
     }
 
+    // Opens the add item dialog window
     @FXML
     private void handleAddItem() {
         try {
@@ -288,7 +334,6 @@ public class InventoryController implements Initializable {
             Parent root = loader.load();
 
             Stage dialog = new Stage();
-            dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle("Add New Item");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
@@ -299,6 +344,7 @@ public class InventoryController implements Initializable {
         }
     }
 
+    // Opens the edit dialog pre-populated with the selected item
     private void handleEditItem(Item item) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass()
@@ -309,7 +355,6 @@ public class InventoryController implements Initializable {
             controller.setItem(item);
 
             Stage dialog = new Stage();
-            dialog.initModality(Modality.APPLICATION_MODAL);
             dialog.setTitle("Edit Item");
             dialog.setScene(new Scene(root));
             dialog.showAndWait();
@@ -320,14 +365,15 @@ public class InventoryController implements Initializable {
         }
     }
 
+    // Confirms and deletes the selected item from the database
     private void handleDeleteItem(Item item) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Delete Item");
         alert.setHeaderText(null);
         alert.setContentText("Are you sure you want to delete: " + item.getItemName() + "?");
 
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
+        alert.showAndWait();
+        if (alert.getResult() == ButtonType.OK) {
             if (itemDAO.deleteItem(item.getItemId())) {
                 loadItems();
 
@@ -340,53 +386,30 @@ public class InventoryController implements Initializable {
         }
     }
 
+    // Opens a dialog to search for an item by barcode
     @FXML
     private void handleScanBarcode() {
-        TextInputDialog dialog = new TextInputDialog();
+        Stage dialog = new Stage();
         dialog.setTitle("Scan Barcode");
-        dialog.setHeaderText("Enter or scan barcode:");
-        dialog.setContentText(null);
-
-        Optional<String> result = dialog.showAndWait();
-        result.ifPresent(barcode -> searchField.setText(barcode));
+        javafx.scene.layout.VBox vbox = new javafx.scene.layout.VBox(12);
+        vbox.setStyle("-fx-padding: 20;");
+        javafx.scene.control.Label prompt = new javafx.scene.control.Label("Enter or scan barcode:");
+        javafx.scene.control.TextField barcodeField = new javafx.scene.control.TextField();
+        barcodeField.setPromptText("Barcode");
+        javafx.scene.control.Button okBtn = new javafx.scene.control.Button("OK");
+        javafx.scene.control.Button cancelBtn = new javafx.scene.control.Button("Cancel");
+        HBox buttons = new HBox(10, okBtn, cancelBtn);
+        vbox.getChildren().addAll(prompt, barcodeField, buttons);
+        dialog.setScene(new Scene(vbox, 300, 150));
+        okBtn.setOnAction(e -> {
+            String result = barcodeField.getText().trim();
+            if (!result.isEmpty()) {
+                searchField.setText(result);
+            }
+            dialog.close();
+        });
+        cancelBtn.setOnAction(e -> dialog.close());
+        dialog.showAndWait();
     }
 
-    @FXML
-    private void handleLogout() throws IOException {
-        SessionManager.clearSession();
-        navigateTo("/com/cts/javasimsfx/login-view.fxml", "SIMS - Login");
-    }
-
-    @FXML
-    private void goToDashboard() throws IOException {
-        navigateTo("/com/cts/javasimsfx/dashboard-view.fxml", "SIMS - Dashboard");
-    }
-
-    @FXML
-    private void goToSuppliers() throws IOException {
-        navigateTo("/com/cts/javasimsfx/suppliers-view.fxml", "SIMS - Suppliers");
-    }
-
-    @FXML
-    private void goToPurchaseOrders() throws IOException {
-        navigateTo("/com/cts/javasimsfx/purchase-orders-view.fxml", "SIMS - Purchase Orders");
-    }
-
-    @FXML
-    private void goToReports() throws IOException {
-        navigateTo("/com/cts/javasimsfx/reports-view.fxml", "SIMS - Reports");
-    }
-
-    @FXML
-    private void goToSettings() throws IOException {
-        navigateTo("/com/cts/javasimsfx/settings-view.fxml", "SIMS - Settings");
-    }
-
-    private void navigateTo(String fxmlPath, String title) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-        Parent root = loader.load();
-        Stage stage = (Stage) inventoryTable.getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.setTitle(title);
-    }
 }

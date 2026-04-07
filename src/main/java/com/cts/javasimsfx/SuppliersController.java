@@ -1,14 +1,12 @@
 package com.cts.javasimsfx;
 
-import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -26,11 +24,26 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
-import java.util.List;
-import java.util.Optional;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
-public class SuppliersController implements Initializable {
+/**
+ * Controller for the suppliers management screen. Displays a master-detail
+ * view with a searchable supplier list and a detail panel showing
+ * contact information and items supplied.
+ *
+ * @author Kathleen Branche, Nathania
+ * @version 1.0
+ */
+public class SuppliersController extends BaseController implements Initializable {
+
+    // Returns the suppliers table node for stage resolution
+    @Override
+    protected Node getStageNode() { return suppliersTable; }
+
+    // Returns the page title for polymorphic identification
+    @Override
+    protected String getPageTitle() { return "Suppliers"; }
 
     @FXML
     private TextField searchField;
@@ -75,16 +88,16 @@ public class SuppliersController implements Initializable {
     private Label detailAddress;
 
     @FXML
-    private TableView<ObservableList<String>> itemsSuppliedTable;
+    private TableView<SupplierItem> itemsSuppliedTable;
 
     @FXML
-    private TableColumn<ObservableList<String>, String> colItemName;
+    private TableColumn<SupplierItem, String> colItemName;
 
     @FXML
-    private TableColumn<ObservableList<String>, String> colItemCategory;
+    private TableColumn<SupplierItem, String> colItemCategory;
 
     @FXML
-    private TableColumn<ObservableList<String>, String> colItemQty;
+    private TableColumn<SupplierItem, String> colItemQty;
 
     @FXML
     private Button newPurchaseOrderBtn;
@@ -92,12 +105,24 @@ public class SuppliersController implements Initializable {
     @FXML
     private Label currentUserLabel;
 
+    @FXML
+    private Button navInventory;
+
+    @FXML
+    private Button navSuppliers;
+
+    @FXML
+    private Button navPurchaseOrders;
+
     private ObservableList<Supplier> supplierList = FXCollections.observableArrayList();
     private SupplierDAO supplierDAO = new SupplierDAO();
     private Supplier selectedSupplier = null;
 
+    // Sets up table columns, cell factories, search, and loads data
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        printPageInfo();
+        applyRoleRestrictions();
         // 1. Set current user label
         if (SessionManager.getCurrentUser() != null) {
             currentUserLabel.setText(SessionManager.getCurrentUser().getFullName());
@@ -129,12 +154,9 @@ public class SuppliersController implements Initializable {
         });
 
         // 4. Items supplied table columns
-        colItemName.setCellValueFactory(param ->
-                new SimpleStringProperty(param.getValue().get(0)));
-        colItemCategory.setCellValueFactory(param ->
-                new SimpleStringProperty(param.getValue().get(1)));
-        colItemQty.setCellValueFactory(param ->
-                new SimpleStringProperty(param.getValue().get(2)));
+        colItemName.setCellValueFactory(new PropertyValueFactory<>("itemName"));
+        colItemCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colItemQty.setCellValueFactory(new PropertyValueFactory<>("quantity"));
 
         // 5. Selection listener
         suppliersTable.getSelectionModel().selectedItemProperty().addListener(
@@ -151,22 +173,38 @@ public class SuppliersController implements Initializable {
         loadSuppliers();
     }
 
+    // Hides supplier features for Guest role users
+    private void applyRoleRestrictions() {
+        User currentUser = SessionManager.getCurrentUser();
+        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
+            navInventory.setVisible(false);
+            navInventory.setManaged(false);
+            navSuppliers.setVisible(false);
+            navSuppliers.setManaged(false);
+            navPurchaseOrders.setVisible(false);
+            navPurchaseOrders.setManaged(false);
+        }
+    }
+
+    // Fetches all suppliers from the database and refreshes the table
     private void loadSuppliers() {
         supplierList.clear();
         supplierList.addAll(supplierDAO.getAllSuppliers());
         suppliersTable.setItems(supplierList);
     }
 
+    // Filters the supplier list by search keyword
     private void applySearch() {
         String keyword = searchField.getText().trim();
         if (keyword.isEmpty()) {
             loadSuppliers();
             return;
         }
-        List<Supplier> results = supplierDAO.searchSuppliers(keyword);
+        ArrayList<Supplier> results = supplierDAO.searchSuppliers(keyword);
         suppliersTable.setItems(FXCollections.observableArrayList(results));
     }
 
+    // Populates the detail panel with the selected supplier info
     private void showSupplierDetail(Supplier supplier) {
         selectedSupplier = supplier;
         detailSupplierName.setText(supplier.getSupplierName());
@@ -176,23 +214,26 @@ public class SuppliersController implements Initializable {
         detailAddress.setText(supplier.getAddress() != null ? supplier.getAddress() : "—");
 
         // Load items supplied
-        List<String[]> items = supplierDAO.getItemsBySupplier(supplier.getSupplierId());
-        ObservableList<ObservableList<String>> data = FXCollections.observableArrayList();
+        ArrayList<String[]> items = supplierDAO.getItemsBySupplier(supplier.getSupplierId());
+        ObservableList<SupplierItem> data = FXCollections.observableArrayList();
         for (String[] row : items) {
-            data.add(FXCollections.observableArrayList(row));
+            data.add(new SupplierItem(row[0], row[1], row[2]));
         }
         itemsSuppliedTable.setItems(data);
     }
 
+    // Opens the add supplier dialog
     @FXML
     private void handleAddSupplier() {
         showSupplierDialog(null);
     }
 
+    // Opens the edit dialog for the selected supplier
     private void handleEditSupplier(Supplier supplier) {
         showSupplierDialog(supplier);
     }
 
+    // Creates and shows a modal dialog for adding or editing a supplier
     private void showSupplierDialog(Supplier supplier) {
         boolean isEdit = supplier != null;
 
@@ -265,20 +306,25 @@ public class SuppliersController implements Initializable {
             s.setEmail(emailField.getText().trim());
             s.setAddress(addressField.getText().trim());
 
+            boolean success;
             if (isEdit) {
-                supplierDAO.updateSupplier(s);
+                success = supplierDAO.updateSupplier(s);
             } else {
-                supplierDAO.addSupplier(s);
+                success = supplierDAO.addSupplier(s);
             }
 
-            loadSuppliers();
-
-            if (isEdit && selectedSupplier != null
-                    && selectedSupplier.getSupplierId() == s.getSupplierId()) {
-                showSupplierDetail(s);
+            if (success) {
+                loadSuppliers();
+                if (isEdit && selectedSupplier != null
+                        && selectedSupplier.getSupplierId() == s.getSupplierId()) {
+                    showSupplierDetail(s);
+                }
+                showAlert(Alert.AlertType.INFORMATION, "Success",
+                        isEdit ? "Supplier updated successfully." : "Supplier added successfully.");
+                dialog.close();
+            } else {
+                showAlert(Alert.AlertType.ERROR, "Error", "Failed to save supplier.");
             }
-
-            dialog.close();
         });
 
         root.getChildren().addAll(heading, nameField, contactField, phoneField, emailField, addressField, buttonBar);
@@ -288,6 +334,7 @@ public class SuppliersController implements Initializable {
         dialog.showAndWait();
     }
 
+    // Handles row selection in the suppliers table
     @FXML
     private void handleTableClick() {
         Supplier selected = suppliersTable.getSelectionModel().getSelectedItem();
@@ -296,47 +343,11 @@ public class SuppliersController implements Initializable {
         }
     }
 
+    // Navigates to the purchase orders screen
     @FXML
     private void handleNewPurchaseOrder() throws IOException {
         navigateTo("/com/cts/javasimsfx/purchase-orders-view.fxml", "SIMS - Purchase Orders");
     }
 
-    @FXML
-    private void handleLogout() throws IOException {
-        SessionManager.clearSession();
-        navigateTo("/com/cts/javasimsfx/login-view.fxml", "SIMS - Login");
-    }
-
-    @FXML
-    private void goToDashboard() throws IOException {
-        navigateTo("/com/cts/javasimsfx/dashboard-view.fxml", "SIMS - Dashboard");
-    }
-
-    @FXML
-    private void goToInventory() throws IOException {
-        navigateTo("/com/cts/javasimsfx/inventory-view.fxml", "SIMS - Inventory");
-    }
-
-    @FXML
-    private void goToPurchaseOrders() throws IOException {
-        navigateTo("/com/cts/javasimsfx/purchase-orders-view.fxml", "SIMS - Purchase Orders");
-    }
-
-    @FXML
-    private void goToReports() throws IOException {
-        navigateTo("/com/cts/javasimsfx/reports-view.fxml", "SIMS - Reports");
-    }
-
-    @FXML
-    private void goToSettings() throws IOException {
-        navigateTo("/com/cts/javasimsfx/settings-view.fxml", "SIMS - Settings");
-    }
-
-    private void navigateTo(String fxmlPath, String title) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-        Parent root = loader.load();
-        Stage stage = (Stage) suppliersTable.getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.setTitle(title);
-    }
 }
+

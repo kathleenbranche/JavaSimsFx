@@ -5,7 +5,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.List;
 
 public class PurchaseOrderDAO {
 
@@ -21,26 +20,33 @@ public class PurchaseOrderDAO {
             "LEFT JOIN purchase_order_items poi ON po.order_id = poi.order_id " +
             "GROUP BY po.order_id ";
 
-    public List<PurchaseOrder> getAllOrders() {
-        List<PurchaseOrder> orders = new ArrayList<>();
+    public ArrayList<PurchaseOrder> getAllOrders() {
+        ArrayList<PurchaseOrder> orders = new ArrayList<>();
         String sql = BASE_QUERY + "ORDER BY po.order_date DESC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
             while (rs.next()) {
                 orders.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return orders;
     }
 
-    public List<PurchaseOrder> filterByStatus(String status) {
-        List<PurchaseOrder> orders = new ArrayList<>();
+    public ArrayList<PurchaseOrder> filterByStatus(String status) {
+        ArrayList<PurchaseOrder> orders = new ArrayList<>();
         String sql = "SELECT po.order_id, po.supplier_id, s.supplier_name, " +
                 "po.created_by, u.full_name AS created_by_name, " +
                 "po.order_date, po.status, po.notes, " +
@@ -54,44 +60,54 @@ public class PurchaseOrderDAO {
                 "GROUP BY po.order_id " +
                 "ORDER BY po.order_date DESC";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setString(1, status);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    orders.add(mapResultSet(rs));
-                }
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                orders.add(mapResultSet(rs));
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return orders;
     }
 
-    public List<String[]> getLineItems(int orderId) {
-        List<String[]> items = new ArrayList<>();
+    public ArrayList<String[]> getLineItems(int orderId) {
+        ArrayList<String[]> items = new ArrayList<>();
         String sql = "SELECT poi.item_description, poi.quantity_ordered, poi.unit_price " +
                 "FROM purchase_order_items poi WHERE poi.order_id = ?";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setInt(1, orderId);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    items.add(new String[]{
-                            rs.getString("item_description"),
-                            String.valueOf(rs.getInt("quantity_ordered")),
-                            String.valueOf(rs.getDouble("unit_price"))
-                    });
-                }
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                items.add(new String[]{
+                        rs.getString("item_description"),
+                        String.valueOf(rs.getInt("quantity_ordered")),
+                        String.valueOf(rs.getDouble("unit_price"))
+                });
             }
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return items;
@@ -100,15 +116,19 @@ public class PurchaseOrderDAO {
     public boolean updateStatus(int orderId, String status) {
         String sql = "UPDATE purchase_orders SET status = ? WHERE order_id = ?";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setString(1, status);
             ps.setInt(2, orderId);
-
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return false;
@@ -117,17 +137,21 @@ public class PurchaseOrderDAO {
     public boolean createOrder(int supplierId, int createdBy, String status, String notes) {
         String sql = "INSERT INTO purchase_orders (supplier_id, created_by, status, notes) VALUES (?, ?, ?, ?)";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        PreparedStatement ps = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
             ps.setInt(1, supplierId);
             ps.setInt(2, createdBy);
             ps.setString(3, status);
             ps.setString(4, notes);
-
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
         }
 
         return false;

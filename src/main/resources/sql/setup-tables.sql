@@ -23,6 +23,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -----------------------------------------------------------------------------*/
 CREATE TABLE users (
     user_id       INT          NOT NULL AUTO_INCREMENT,
+    full_name     VARCHAR(100) NOT NULL,
     username      VARCHAR(50)  NOT NULL,
     email         VARCHAR(100) NOT NULL,
     password      VARCHAR(255) NOT NULL,
@@ -112,13 +113,13 @@ CREATE TABLE purchase_orders (
 CREATE TABLE purchase_order_items (
     order_item_id    INT            NOT NULL AUTO_INCREMENT,
     order_id         INT            NOT NULL,
-    item_id          INT            NOT NULL,
+    item_id          INT            NULL,
     item_description VARCHAR(255)   NULL,
     quantity_ordered INT            NOT NULL DEFAULT 1,
     unit_price       DECIMAL(10,2)  NOT NULL DEFAULT 0.00,
     PRIMARY KEY (order_item_id),
     CONSTRAINT fk_poi_order FOREIGN KEY (order_id) REFERENCES purchase_orders (order_id) ON DELETE CASCADE  ON UPDATE CASCADE,
-    CONSTRAINT fk_poi_item  FOREIGN KEY (item_id)  REFERENCES items (item_id)            ON DELETE CASCADE  ON UPDATE CASCADE
+    CONSTRAINT fk_poi_item  FOREIGN KEY (item_id)  REFERENCES items (item_id)            ON DELETE SET NULL ON UPDATE CASCADE
 );
 
 /*=============================================================================
@@ -126,11 +127,11 @@ CREATE TABLE purchase_order_items (
 =============================================================================*/
 
 /*-- Users --*/
-INSERT INTO users (username, email, password, role) VALUES
-('mark.andrews',  'mark.andrews@gmail.com',  '123456', 'Admin'),
-('alice.wonder',  'alice.wonder@gmail.com',   '123456', 'Employee'),
-('john.paul',     'john.paul@gmail.com',      '123456', 'Employee'),
-('grover.monster', 'grover.monster@mail.com',  '123456', 'Guest');
+INSERT INTO users (full_name, username, email, password, role) VALUES
+('Mark Andrews',   'mark.andrews',  'mark.andrews@gmail.com',  '123456', 'Admin'),
+('Alice Wonder',   'alice.wonder',  'alice.wonder@gmail.com',   '123456', 'Employee'),
+('John Paul',      'john.paul',     'john.paul@gmail.com',      '123456', 'Employee'),
+('Grover Monster', 'grover.monster', 'grover.monster@mail.com',  '123456', 'Guest');
 
 /*-- Categories --*/
 INSERT INTO categories (category_name, description) VALUES

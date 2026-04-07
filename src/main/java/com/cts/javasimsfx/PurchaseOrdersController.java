@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -21,17 +22,31 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.ResourceBundle;
-import java.util.stream.Collectors;
 
-public class PurchaseOrdersController implements Initializable {
+/**
+ * Controller for the purchase orders screen. Displays orders in a
+ * filterable TableView with a detail panel for line items, totals,
+ * and status workflow actions (approve, receive, cancel, edit).
+ *
+ * @author Kathleen Branche, Nathania
+ * @version 1.0
+ */
+public class PurchaseOrdersController extends BaseController implements Initializable {
+
+    // Returns the orders table node for stage resolution
+    @Override
+    protected Node getStageNode() { return ordersTable; }
+
+    // Returns the page title for polymorphic identification
+    @Override
+    protected String getPageTitle() { return "Purchase Orders"; }
 
     @FXML
     private TextField searchField;
@@ -91,6 +106,9 @@ public class PurchaseOrdersController implements Initializable {
     private Label detailTotal;
 
     @FXML
+    private Button approveOrderBtn;
+
+    @FXML
     private Button markReceivedBtn;
 
     @FXML
@@ -105,12 +123,24 @@ public class PurchaseOrdersController implements Initializable {
     @FXML
     private Label sidebarUserRole;
 
+    @FXML
+    private Button navInventory;
+
+    @FXML
+    private Button navSuppliers;
+
+    @FXML
+    private Button navPurchaseOrders;
+
     private ObservableList<PurchaseOrder> orderList = FXCollections.observableArrayList();
     private PurchaseOrderDAO orderDAO = new PurchaseOrderDAO();
     private PurchaseOrder selectedOrder = null;
 
+    // Sets up table columns, filters, detail panel, and loads orders
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        printPageInfo();
+        applyRoleRestrictions();
         // 1-2. Set sidebar user info
         if (SessionManager.getCurrentUser() != null) {
             sidebarUserName.setText(SessionManager.getCurrentUser().getFullName());
@@ -145,7 +175,7 @@ public class PurchaseOrdersController implements Initializable {
             }
         });
 
-        // Total column formatted with £
+        // Total column formatted
         colTotal.setCellFactory(column -> new TableCell<>() {
             @Override
             protected void updateItem(Double item, boolean empty) {
@@ -153,7 +183,7 @@ public class PurchaseOrdersController implements Initializable {
                 if (empty || item == null) {
                     setText(null);
                 } else {
-                    setText(String.format("£%.2f", item));
+                    setText("$" + String.format("%.2f", item));
                 }
             }
         });
@@ -173,6 +203,7 @@ public class PurchaseOrdersController implements Initializable {
         statusFilter.valueProperty().addListener((obs, oldVal, newVal) -> applyFilters());
 
         // 9. Disable action buttons initially
+        approveOrderBtn.setDisable(true);
         markReceivedBtn.setDisable(true);
         editOrderBtn.setDisable(true);
         cancelOrderBtn.setDisable(true);
@@ -181,37 +212,50 @@ public class PurchaseOrdersController implements Initializable {
         loadOrders();
     }
 
+    // Configures UI visibility based on user role
+    private void applyRoleRestrictions() {
+        User currentUser = SessionManager.getCurrentUser();
+        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
+            navInventory.setVisible(false);
+            navInventory.setManaged(false);
+            navSuppliers.setVisible(false);
+            navSuppliers.setManaged(false);
+            navPurchaseOrders.setVisible(false);
+            navPurchaseOrders.setManaged(false);
+        }
+    }
+
+    // Fetches all purchase orders from the database
     private void loadOrders() {
         orderList.clear();
         orderList.addAll(orderDAO.getAllOrders());
         ordersTable.setItems(orderList);
     }
 
+    // Filters orders by search text and status
     private void applyFilters() {
         String keyword = searchField.getText() != null ? searchField.getText().trim().toLowerCase() : "";
         String status = statusFilter.getValue();
 
-        List<PurchaseOrder> filtered = orderList.stream()
-                .filter(order -> {
-                    if (!keyword.isEmpty()) {
-                        String supplierName = order.getSupplierName() != null ? order.getSupplierName().toLowerCase() : "";
-                        String orderId = String.valueOf(order.getOrderId());
-                        String poId = "po-" + String.format("%03d", order.getOrderId());
-                        return supplierName.contains(keyword) || orderId.contains(keyword) || poId.contains(keyword);
-                    }
-                    return true;
-                })
-                .filter(order -> {
-                    if (status != null && !"All".equals(status)) {
-                        return status.equals(order.getStatus());
-                    }
-                    return true;
-                })
-                .collect(Collectors.toList());
+        ArrayList<PurchaseOrder> filtered = new ArrayList<>();
+        for (PurchaseOrder order : orderList) {
+            boolean matchesKeyword = true;
+            if (!keyword.isEmpty()) {
+                String supplierName = order.getSupplierName() != null ? order.getSupplierName().toLowerCase() : "";
+                String orderId = String.valueOf(order.getOrderId());
+                String poId = "po-" + String.format("%03d", order.getOrderId());
+                matchesKeyword = supplierName.contains(keyword) || orderId.contains(keyword) || poId.contains(keyword);
+            }
+            boolean matchesStatus = status == null || "All".equals(status) || status.equals(order.getStatus());
+            if (matchesKeyword && matchesStatus) {
+                filtered.add(order);
+            }
+        }
 
         ordersTable.setItems(FXCollections.observableArrayList(filtered));
     }
 
+    // Populates the detail panel with the selected order info
     private void showOrderDetail(PurchaseOrder order) {
         selectedOrder = order;
 
@@ -281,12 +325,12 @@ public class PurchaseOrdersController implements Initializable {
             Label descLabel = new Label(desc);
             descLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
 
-            Label qtyLabel = new Label("Qty: " + qty + " × £" + String.format("%.2f", price));
+            Label qtyLabel = new Label("Qty: " + qty + " × $" + String.format("%.2f", price));
             qtyLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #6B7280;");
 
             descBox.getChildren().addAll(descLabel, qtyLabel);
 
-            Label totalLabel = new Label("£" + String.format("%.2f", lineTotal));
+            Label totalLabel = new Label("$" + String.format("%.2f", lineTotal));
             totalLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
 
             row.getChildren().addAll(descBox, totalLabel);
@@ -295,31 +339,98 @@ public class PurchaseOrdersController implements Initializable {
             subtotal += lineTotal;
         }
 
-        detailSubtotal.setText("£" + String.format("%.2f", subtotal));
-        detailTotal.setText("£" + String.format("%.2f", subtotal));
+        detailSubtotal.setText("$" + String.format("%.2f", subtotal));
+        detailTotal.setText("$" + String.format("%.2f", subtotal));
 
-        // Enable/disable action buttons
-        boolean isReceived = "Received".equals(order.getStatus());
-        boolean isCancelled = "Cancelled".equals(order.getStatus());
-        markReceivedBtn.setDisable(isReceived || isCancelled);
-        editOrderBtn.setDisable(false);
+        // Enable/disable action buttons based on status and role
+        // Workflow: Pending → Approved (Admin) → Received (Admin or Employee)
+        String status = order.getStatus() != null ? order.getStatus() : "";
+        String role = SessionManager.getCurrentUser() != null
+                ? SessionManager.getCurrentUser().getRole() : "";
+        boolean isAdmin = "Admin".equals(role);
+        boolean isEmployee = "Employee".equals(role);
 
-        boolean isAdmin = SessionManager.getCurrentUser() != null
-                && "Admin".equals(SessionManager.getCurrentUser().getRole());
-        cancelOrderBtn.setDisable(!isAdmin);
+        if (isAdmin) {
+            approveOrderBtn.setDisable(!"Pending".equals(status));
+            markReceivedBtn.setDisable(!"Approved".equals(status));
+            editOrderBtn.setDisable(false);
+            cancelOrderBtn.setDisable(false);
+        } else if (isEmployee) {
+            approveOrderBtn.setDisable(true);
+            markReceivedBtn.setDisable(!"Approved".equals(status));
+            editOrderBtn.setDisable(true);
+            cancelOrderBtn.setDisable(true);
+        } else {
+            approveOrderBtn.setDisable(true);
+            markReceivedBtn.setDisable(true);
+            editOrderBtn.setDisable(true);
+            cancelOrderBtn.setDisable(true);
+        }
     }
 
+    // Validates role and updates order status to Approved
+    @FXML
+    private void handleApproveOrder() {
+        if (selectedOrder == null) return;
+
+        if (SessionManager.getCurrentUser() == null
+                || !"Admin".equals(SessionManager.getCurrentUser().getRole())) {
+            Alert denied = new Alert(Alert.AlertType.ERROR);
+            denied.setTitle("Access Denied");
+            denied.setHeaderText(null);
+            denied.setContentText("Admin access required to approve orders.");
+            denied.showAndWait();
+            return;
+        }
+
+        if (!"Pending".equals(selectedOrder.getStatus())) {
+            Alert denied = new Alert(Alert.AlertType.WARNING);
+            denied.setTitle("Invalid Action");
+            denied.setHeaderText(null);
+            denied.setContentText("Only pending orders can be approved.");
+            denied.showAndWait();
+            return;
+        }
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Approve Order");
+        alert.setHeaderText(null);
+        alert.setContentText("Approve order PO-" + String.format("%03d", selectedOrder.getOrderId()) + "?");
+
+        alert.showAndWait();
+        if (alert.getResult() == ButtonType.OK) {
+            orderDAO.updateStatus(selectedOrder.getOrderId(), "Approved");
+            loadOrders();
+
+            Alert info = new Alert(Alert.AlertType.INFORMATION);
+            info.setTitle("Success");
+            info.setHeaderText(null);
+            info.setContentText("Order approved successfully.");
+            info.showAndWait();
+        }
+    }
+
+    // Updates order status to Received
     @FXML
     private void handleMarkReceived() {
         if (selectedOrder == null) return;
+
+        if (!"Approved".equals(selectedOrder.getStatus())) {
+            Alert denied = new Alert(Alert.AlertType.WARNING);
+            denied.setTitle("Invalid Action");
+            denied.setHeaderText(null);
+            denied.setContentText("Only approved orders can be marked as received.");
+            denied.showAndWait();
+            return;
+        }
 
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Mark as Received");
         alert.setHeaderText(null);
         alert.setContentText("Mark order PO-" + String.format("%03d", selectedOrder.getOrderId()) + " as Received?");
 
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
+        alert.showAndWait();
+        if (alert.getResult() == ButtonType.OK) {
             orderDAO.updateStatus(selectedOrder.getOrderId(), "Received");
             loadOrders();
 
@@ -331,6 +442,7 @@ public class PurchaseOrdersController implements Initializable {
         }
     }
 
+    // Confirms and cancels the selected order (Admin only)
     @FXML
     private void handleCancelOrder() {
         if (selectedOrder == null) return;
@@ -350,13 +462,16 @@ public class PurchaseOrdersController implements Initializable {
         alert.setHeaderText(null);
         alert.setContentText("Cancel order PO-" + String.format("%03d", selectedOrder.getOrderId()) + "?");
 
-        Optional<ButtonType> result = alert.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK) {
+        alert.showAndWait();
+        if (alert.getResult() == ButtonType.OK) {
             orderDAO.updateStatus(selectedOrder.getOrderId(), "Cancelled");
             loadOrders();
+            showAlert(Alert.AlertType.INFORMATION, "Order Cancelled",
+                    "Order PO-" + String.format("%03d", selectedOrder.getOrderId()) + " has been cancelled.");
         }
     }
 
+    // Opens the edit form for the selected order
     @FXML
     private void handleEditOrder() {
         if (selectedOrder == null) return;
@@ -377,6 +492,7 @@ public class PurchaseOrdersController implements Initializable {
         }
     }
 
+    // Navigates to the new purchase order screen
     @FXML
     private void handleNewOrder() {
         try {
@@ -392,6 +508,7 @@ public class PurchaseOrdersController implements Initializable {
         }
     }
 
+    // Handles row selection in the orders table
     @FXML
     private void handleTableClick() {
         PurchaseOrder selected = ordersTable.getSelectionModel().getSelectedItem();
@@ -400,42 +517,4 @@ public class PurchaseOrdersController implements Initializable {
         }
     }
 
-    @FXML
-    private void handleLogout() throws IOException {
-        SessionManager.clearSession();
-        navigateTo("/com/cts/javasimsfx/login-view.fxml", "SIMS - Login");
-    }
-
-    @FXML
-    private void goToDashboard() throws IOException {
-        navigateTo("/com/cts/javasimsfx/dashboard-view.fxml", "SIMS - Dashboard");
-    }
-
-    @FXML
-    private void goToInventory() throws IOException {
-        navigateTo("/com/cts/javasimsfx/inventory-view.fxml", "SIMS - Inventory");
-    }
-
-    @FXML
-    private void goToSuppliers() throws IOException {
-        navigateTo("/com/cts/javasimsfx/suppliers-view.fxml", "SIMS - Suppliers");
-    }
-
-    @FXML
-    private void goToReports() throws IOException {
-        navigateTo("/com/cts/javasimsfx/reports-view.fxml", "SIMS - Reports");
-    }
-
-    @FXML
-    private void goToSettings() throws IOException {
-        navigateTo("/com/cts/javasimsfx/settings-view.fxml", "SIMS - Settings");
-    }
-
-    private void navigateTo(String fxmlPath, String title) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-        Parent root = loader.load();
-        Stage stage = (Stage) ordersTable.getScene().getWindow();
-        stage.setScene(new Scene(root));
-        stage.setTitle(title);
-    }
 }

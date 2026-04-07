@@ -9,25 +9,32 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="750.0" prefWidth="1200.0" style="-fx-background-color: #F0F2F5;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.cts.javasimsfx.PurchaseOrdersController">
+<BorderPane prefHeight="750.0" prefWidth="1200.0" style="-fx-background-color: #F0F2F5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cts.javasimsfx.PurchaseOrdersController">
    <left>
       <VBox prefWidth="200.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0;">
          <padding>
             <Insets top="24" />
          </padding>
          <children>
-            <VBox>
+            <VBox alignment="CENTER">
                <padding>
-                  <Insets left="20" bottom="24" />
+                  <Insets bottom="24" top="4" />
                </padding>
                <children>
-                  <Label text="SIMS" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
-                  <Label text="BY DEVFORGE" style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF; -fx-font-weight: bold;" />
+                  <ImageView fitHeight="50.0" fitWidth="70.0">
+                     <image>
+                        <Image url="@../../../img/SIMS_logo.png" />
+                     </image>
+                  </ImageView>
+                  <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="SIMS" />
+                  <Label style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF; -fx-font-weight: bold;" text="BY DEVFORGE" />
                </children>
             </VBox>
             <Separator>
@@ -35,32 +42,32 @@
                   <Insets bottom="8" />
                </VBox.margin>
             </Separator>
-            <Button fx:id="navDashboard" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="40.0" text="  Dashboard" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Dashboard">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navInventory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToInventory" prefHeight="40.0" text="  Inventory" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="navInventory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToInventory" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Inventory">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navSuppliers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSuppliers" prefHeight="40.0" text="  Suppliers" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="navSuppliers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSuppliers" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Suppliers">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navPurchaseOrders" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" text="  Purchase Orders" style="-fx-background-color: #EFF6FF; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="navPurchaseOrders" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #EFF6FF; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Purchase Orders">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navReports" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToReports" prefHeight="40.0" text="  Reports" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToReports" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Reports">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navSettings" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSettings" prefHeight="40.0" text="  Settings" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSettings" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Settings">
                <padding>
                   <Insets left="20" />
                </padding>
@@ -68,17 +75,29 @@
             <Region VBox.vgrow="ALWAYS" />
             <HBox alignment="CENTER_LEFT" spacing="8">
                <padding>
-                  <Insets left="16" right="16" top="16" bottom="16" />
+                  <Insets bottom="16" left="16" right="16" top="16" />
                </padding>
                <children>
-                  <Label text="👤" style="-fx-font-size: 24px;" />
+                  <Label style="-fx-font-size: 24px;" text="👤" />
                   <VBox>
                      <children>
-                        <Label fx:id="sidebarUserName" text="J. Thompson" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
-                        <Label fx:id="sidebarUserRole" text="Administrator" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;" />
+                        <Label fx:id="sidebarUserName" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="J. Thompson" />
+                        <Label fx:id="sidebarUserRole" style="-fx-font-size: 11px; -fx-text-fill: #6B7280;" text="Administrator" />
                      </children>
                   </VBox>
                </children>
+            </HBox>
+            <HBox alignment="CENTER">
+               <children>
+                  <ImageView fitHeight="80.0" fitWidth="100.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../img/devforge_logo.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="16" />
+               </VBox.margin>
             </HBox>
          </children>
       </VBox>
@@ -86,13 +105,13 @@
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 24 0 24;">
          <children>
-            <Label text="Purchase Orders" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
-            <Label onMouseClicked="#handleLogout" text="Logout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;">
+            <Label maxWidth="1.7976931348623157E308" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="Purchase Orders" HBox.hgrow="ALWAYS" />
+            <Label onMouseClicked="#handleLogout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;" text="Logout">
                <HBox.margin>
                   <Insets right="16" />
                </HBox.margin>
             </Label>
-            <Label text="🔔" style="-fx-font-size: 18px; -fx-text-fill: #6B7280;" />
+            <Label style="-fx-font-size: 18px; -fx-text-fill: #6B7280;" text="🔔" />
          </children>
       </HBox>
    </top>
@@ -104,7 +123,7 @@
                <children>
                   <TextField fx:id="searchField" prefHeight="36.0" promptText="🔍  Search by order ID or supplier..." style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
                   <ComboBox fx:id="statusFilter" prefHeight="36.0" prefWidth="160.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
-                  <Button fx:id="newOrderBtn" mnemonicParsing="false" onAction="#handleNewOrder" prefHeight="36.0" text="+ New Purchase Order" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
+                  <Button fx:id="newOrderBtn" mnemonicParsing="false" onAction="#handleNewOrder" prefHeight="36.0" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" text="+ New Purchase Order" />
                </children>
             </HBox>
             <!-- Main Content -->
@@ -137,11 +156,11 @@
                                        <children>
                                           <VBox HBox.hgrow="ALWAYS">
                                              <children>
-                                                <Label fx:id="detailOrderId" text="Select an order" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
-                                                <Label fx:id="detailSupplierName" text="" style="-fx-font-size: 13px; -fx-text-fill: #1565C0;" />
+                                                <Label fx:id="detailOrderId" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="Select an order" />
+                                                <Label fx:id="detailSupplierName" style="-fx-font-size: 13px; -fx-text-fill: #1565C0;" text="" />
                                              </children>
                                           </VBox>
-                                          <Label fx:id="detailStatusBadge" text="" style="-fx-background-radius: 6; -fx-padding: 4 10 4 10; -fx-font-size: 12px; -fx-font-weight: bold;" />
+                                          <Label fx:id="detailStatusBadge" style="-fx-background-radius: 6; -fx-padding: 4 10 4 10; -fx-font-size: 12px; -fx-font-weight: bold;" text="" />
                                        </children>
                                     </HBox>
                                     <!-- Date + Requested By -->
@@ -149,14 +168,14 @@
                                        <children>
                                           <VBox>
                                              <children>
-                                                <Label text="DATE" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" />
-                                                <Label fx:id="detailDate" text="—" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" />
+                                                <Label style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" text="DATE" />
+                                                <Label fx:id="detailDate" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" text="—" />
                                              </children>
                                           </VBox>
                                           <VBox>
                                              <children>
-                                                <Label text="REQUESTED BY" style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" />
-                                                <Label fx:id="detailRequestedBy" text="—" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" />
+                                                <Label style="-fx-font-size: 11px; -fx-text-fill: #6B7280; -fx-font-weight: bold;" text="REQUESTED BY" />
+                                                <Label fx:id="detailRequestedBy" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" text="—" />
                                              </children>
                                           </VBox>
                                        </children>
@@ -166,40 +185,40 @@
                                        <children>
                                           <HBox alignment="CENTER_LEFT" spacing="8">
                                              <children>
-                                                <Label text="≡" style="-fx-font-size: 14px; -fx-text-fill: #6B7280;" />
-                                                <Label text="INTERNAL NOTES" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7280;" />
+                                                <Label style="-fx-font-size: 14px; -fx-text-fill: #6B7280;" text="≡" />
+                                                <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7280;" text="INTERNAL NOTES" />
                                              </children>
                                           </HBox>
-                                          <Label fx:id="detailNotes" text="No notes." wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #374151; -fx-font-style: italic;" />
+                                          <Label fx:id="detailNotes" style="-fx-font-size: 13px; -fx-text-fill: #374151; -fx-font-style: italic;" text="No notes." wrapText="true" />
                                        </children>
                                     </VBox>
                                     <!-- Line Items -->
                                     <VBox spacing="8" style="-fx-padding: 16 20 16 20;">
                                        <children>
-                                          <Label text="LINE ITEMS" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7280;" />
+                                          <Label style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7280;" text="LINE ITEMS" />
                                           <VBox fx:id="lineItemsContainer" spacing="12" />
                                        </children>
                                     </VBox>
                                     <!-- Totals -->
-                                    <VBox fx:id="totalsSection" spacing="6" style="-fx-padding: 0 20 16 20;">
+                                    <VBox spacing="6" style="-fx-padding: 0 20 16 20;">
                                        <children>
                                           <HBox alignment="CENTER_LEFT">
                                              <children>
-                                                <Label text="Subtotal" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
-                                                <Label fx:id="detailSubtotal" text="£0.00" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" />
+                                                <Label maxWidth="1.7976931348623157E308" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" text="Subtotal" HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="detailSubtotal" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" text="$$0.00" />
                                              </children>
                                           </HBox>
                                           <HBox alignment="CENTER_LEFT">
                                              <children>
-                                                <Label text="Tax (0%)" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
-                                                <Label text="£0.00" style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" />
+                                                <Label maxWidth="1.7976931348623157E308" style="-fx-font-size: 13px; -fx-text-fill: #6B7280;" text="Tax (0%)" HBox.hgrow="ALWAYS" />
+                                                <Label style="-fx-font-size: 13px; -fx-text-fill: #1a1a1a;" text="$$0.00" />
                                              </children>
                                           </HBox>
                                           <Separator />
                                           <HBox alignment="CENTER_LEFT">
                                              <children>
-                                                <Label text="Total" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
-                                                <Label fx:id="detailTotal" text="£0.00" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1565C0;" />
+                                                <Label maxWidth="1.7976931348623157E308" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="Total" HBox.hgrow="ALWAYS" />
+                                                <Label fx:id="detailTotal" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1565C0;" text="$$0.00" />
                                              </children>
                                           </HBox>
                                        </children>
@@ -207,16 +226,17 @@
                                     <!-- Action Buttons -->
                                     <VBox spacing="8" style="-fx-padding: 0 16 16 16;">
                                        <children>
-                                          <Button fx:id="markReceivedBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMarkReceived" prefHeight="42.0" text="✓  Mark as Received" style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" />
+                                          <Button fx:id="approveOrderBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleApproveOrder" prefHeight="42.0" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="✓  Approve Order" />
+                                          <Button fx:id="markReceivedBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMarkReceived" prefHeight="42.0" style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="✓  Mark as Received" />
                                           <HBox spacing="8">
                                              <children>
-                                                <Button fx:id="editOrderBtn" mnemonicParsing="false" onAction="#handleEditOrder" prefHeight="38.0" text="✏  Edit" style="-fx-background-color: white; -fx-text-fill: #374151; -fx-font-size: 13px; -fx-border-color: #D1D5DB; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
-                                                <Button fx:id="cancelOrderBtn" mnemonicParsing="false" onAction="#handleCancelOrder" prefHeight="38.0" text="✕  Cancel Order" style="-fx-background-color: white; -fx-text-fill: #DC2626; -fx-font-size: 13px; -fx-border-color: #DC2626; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                                                <Button fx:id="editOrderBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleEditOrder" prefHeight="38.0" style="-fx-background-color: white; -fx-text-fill: #374151; -fx-font-size: 13px; -fx-border-color: #D1D5DB; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" text="✏  Edit" HBox.hgrow="ALWAYS" />
+                                                <Button fx:id="cancelOrderBtn" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleCancelOrder" prefHeight="38.0" style="-fx-background-color: white; -fx-text-fill: #DC2626; -fx-font-size: 13px; -fx-border-color: #DC2626; -fx-border-radius: 6; -fx-background-radius: 6; -fx-cursor: hand;" text="✕  Cancel Order" HBox.hgrow="ALWAYS" />
                                              </children>
                                           </HBox>
                                           <HBox alignment="CENTER">
                                              <children>
-                                                <Label text="Admin access required for cancellations" style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;" />
+                                                <Label style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF;" text="Admin access required for cancellations" />
                                              </children>
                                           </HBox>
                                        </children>

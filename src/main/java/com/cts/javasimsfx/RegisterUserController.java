@@ -18,6 +18,14 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Controller for the user registration screen. Validates input fields
+ * including email format, password length, and duplicate checks,
+ * then creates a new user account via UserDAO.
+ *
+ * @author Kathleen Branche, Nathania
+ * @version 1.0
+ */
 public class RegisterUserController implements Initializable {
 
     @FXML
@@ -56,12 +64,14 @@ public class RegisterUserController implements Initializable {
     @FXML
     private Label confirmPasswordError;
 
+    // Initializes the registration form and populates the role dropdown
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         roleComboBox.setItems(FXCollections.observableArrayList("Guest", "Employee", "Admin"));
         roleComboBox.setValue("Guest");
     }
 
+    // Validates all input fields and creates a new user account
     @FXML
     private void handleRegister() throws IOException {
         // Clear all error labels
@@ -87,7 +97,8 @@ public class RegisterUserController implements Initializable {
             valid = false;
         }
 
-        if (!email.matches("^[\\w.%+\\-]+@[\\w.\\-]+\\.[a-zA-Z]{2,}$")) {
+        if (email.isEmpty() || !email.contains("@") || !email.contains(".")
+                || email.indexOf("@") < 1 || email.lastIndexOf(".") <= email.indexOf("@") + 1) {
             showError(emailError);
             valid = false;
         }
@@ -150,6 +161,7 @@ public class RegisterUserController implements Initializable {
         }
     }
 
+    // Navigates back to the login screen
     @FXML
     private void goToLogin() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass()
@@ -161,11 +173,13 @@ public class RegisterUserController implements Initializable {
         stage.setTitle("SIMS - Login");
     }
 
+    // Makes a validation error label visible
     private void showError(Label label) {
         label.setVisible(true);
         label.setManaged(true);
     }
 
+    // Hides a validation error label
     private void hideError(Label label) {
         label.setVisible(false);
         label.setManaged(false);

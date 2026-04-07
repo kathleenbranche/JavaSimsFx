@@ -8,24 +8,32 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="750.0" prefWidth="1200.0" style="-fx-background-color: #F0F2F5;" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml" fx:controller="com.cts.javasimsfx.InventoryController">
+<BorderPane prefHeight="750.0" prefWidth="1200.0" style="-fx-background-color: #F0F2F5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cts.javasimsfx.InventoryController">
    <left>
       <VBox prefWidth="200.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 1 0 0;">
          <padding>
             <Insets top="24" />
          </padding>
          <children>
-            <VBox>
+            <VBox alignment="CENTER">
                <padding>
-                  <Insets left="20" bottom="24" />
+                  <Insets bottom="24" top="4" />
                </padding>
                <children>
-                  <Label text="SIMS" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />
-                  <Label text="BY DEVFORGE" style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF; -fx-font-weight: bold;" />
+                  <ImageView fitHeight="50.0" fitWidth="70.0">
+                     <image>
+                        <Image url="@../../../img/SIMS_logo.png" />
+                     </image>
+                  </ImageView>
+                  <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="SIMS" />
+                  <Label style="-fx-font-size: 11px; -fx-text-fill: #9CA3AF; -fx-font-weight: bold;" text="BY DEVFORGE" />
                </children>
             </VBox>
             <Separator>
@@ -33,49 +41,62 @@
                   <Insets bottom="8" />
                </VBox.margin>
             </Separator>
-            <Button fx:id="navDashboard" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="40.0" text="  Dashboard" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToDashboard" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Dashboard">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navInventory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" text="  Inventory" style="-fx-background-color: #EFF6FF; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="navInventory" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="40.0" style="-fx-background-color: #EFF6FF; -fx-text-fill: #1565C0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Inventory">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navSuppliers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSuppliers" prefHeight="40.0" text="  Suppliers" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="navSuppliers" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSuppliers" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Suppliers">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navPurchaseOrders" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToPurchaseOrders" prefHeight="40.0" text="  Purchase Orders" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="navPurchaseOrders" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToPurchaseOrders" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Purchase Orders">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navReports" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToReports" prefHeight="40.0" text="  Reports" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToReports" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Reports">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
-            <Button fx:id="navSettings" alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSettings" prefHeight="40.0" text="  Settings" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;">
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#goToSettings" prefHeight="40.0" style="-fx-background-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px; -fx-background-radius: 0; -fx-border-color: transparent; -fx-cursor: hand;" text="  Settings">
                <padding>
                   <Insets left="20" />
                </padding>
             </Button>
+            <Region VBox.vgrow="ALWAYS" />
+            <HBox alignment="CENTER">
+               <children>
+                  <ImageView fitHeight="80.0" fitWidth="100.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../img/devforge_logo.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="16" />
+               </VBox.margin>
+            </HBox>
          </children>
       </VBox>
    </left>
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 24 0 24;">
          <children>
-            <Label text="Inventory" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
-            <Label text="Logout" onMouseClicked="#handleLogout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;">
+            <Label maxWidth="1.7976931348623157E308" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="Inventory" HBox.hgrow="ALWAYS" />
+            <Label onMouseClicked="#handleLogout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;" text="Logout">
                <HBox.margin>
                   <Insets right="12" />
                </HBox.margin>
             </Label>
-            <Label text="👤" style="-fx-font-size: 20px;" />
+            <Label style="-fx-font-size: 20px;" text="👤" />
          </children>
       </HBox>
    </top>
@@ -87,8 +108,8 @@
                   <TextField fx:id="searchField" prefHeight="36.0" prefWidth="320.0" promptText="🔍  Search by name, barcode..." style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
                   <ComboBox fx:id="categoryFilter" prefHeight="36.0" prefWidth="160.0" promptText="All Categories" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
                   <ComboBox fx:id="conditionFilter" prefHeight="36.0" prefWidth="150.0" promptText="Any Condition" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
-                  <Button fx:id="scanBarcodeBtn" mnemonicParsing="false" onAction="#handleScanBarcode" prefHeight="36.0" text="⬛ Scan Barcode" style="-fx-background-color: white; -fx-text-fill: #1565C0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #1565C0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
-                  <Button fx:id="addItemBtn" mnemonicParsing="false" onAction="#handleAddItem" prefHeight="36.0" text="+ Add Item" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" />
+                  <Button fx:id="scanBarcodeBtn" mnemonicParsing="false" onAction="#handleScanBarcode" prefHeight="36.0" style="-fx-background-color: white; -fx-text-fill: #1565C0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #1565C0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" text="⬛ Scan Barcode" />
+                  <Button fx:id="addItemBtn" mnemonicParsing="false" onAction="#handleAddItem" prefHeight="36.0" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" text="+ Add Item" />
                </children>
             </HBox>
             <TableView fx:id="inventoryTable" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
@@ -100,17 +121,17 @@
                   <TableColumn fx:id="colCondition" prefWidth="110.0" text="CONDITION" />
                   <TableColumn fx:id="colBarcode" prefWidth="100.0" text="BARCODE" />
                   <TableColumn fx:id="colSupplier" prefWidth="130.0" text="SUPPLIER" />
-                  <TableColumn fx:id="colActions" prefWidth="90.0" text="ACTIONS" />
+                  <TableColumn fx:id="colActions" minWidth="90.0" maxWidth="110.0" prefWidth="100.0" text="ACTIONS" />
                </columns>
             </TableView>
             <HBox alignment="CENTER_LEFT" prefHeight="36.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 1 0 0 0; -fx-padding: 0 16 0 16;">
                <children>
-                  <Label fx:id="statusLabel" text="Showing 0 items" style="-fx-font-size: 12px; -fx-text-fill: #6B7280;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                  <Label fx:id="statusLabel" maxWidth="1.7976931348623157E308" style="-fx-font-size: 12px; -fx-text-fill: #6B7280;" text="Showing 0 items" HBox.hgrow="ALWAYS" />
                   <HBox alignment="CENTER_RIGHT" spacing="16">
                      <children>
-                        <Label text="● Healthy" style="-fx-text-fill: #16A34A; -fx-font-size: 12px;" />
-                        <Label text="● Low Stock" style="-fx-text-fill: #D97706; -fx-font-size: 12px;" />
-                        <Label text="● Action Required" style="-fx-text-fill: #DC2626; -fx-font-size: 12px;" />
+                        <Label style="-fx-text-fill: #16A34A; -fx-font-size: 12px;" text="● Healthy" />
+                        <Label style="-fx-text-fill: #D97706; -fx-font-size: 12px;" text="● Low Stock" />
+                        <Label style="-fx-text-fill: #DC2626; -fx-font-size: 12px;" text="● Action Required" />
                      </children>
                   </HBox>
                </children>
