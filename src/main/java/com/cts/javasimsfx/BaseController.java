@@ -6,6 +6,9 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -20,6 +23,18 @@ import java.io.IOException;
  * @version 1.0
  */
 public abstract class BaseController {
+
+    @FXML
+    protected Label roleBadgeLabel;
+
+    @FXML
+    protected Button navInventory;
+
+    @FXML
+    protected Button navSuppliers;
+
+    @FXML
+    protected Button navPurchaseOrders;
 
     /**
      * Returns a Node from the current scene that can be used
@@ -69,13 +84,80 @@ public abstract class BaseController {
         alert.showAndWait();
     }
 
+    /**
+     * Updates the role badge label in the top bar to display the
+     * current user's role (Admin, Employee, or Guest).
+     * Applies colour-coded styling based on the role.
+     */
+    protected void updateRoleBadge() {
+        if (roleBadgeLabel == null) return;
+        User currentUser = SessionManager.getCurrentUser();
+        String role = (currentUser != null) ? currentUser.getRole() : "Guest";
+        roleBadgeLabel.setText(role);
+
+        String baseStyle = "-fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12 4 12; -fx-background-radius: 12;";
+        switch (role) {
+            case "Admin":
+                roleBadgeLabel.setStyle(baseStyle + " -fx-background-color: #DBEAFE; -fx-text-fill: #1565C0;");
+                break;
+            case "Employee":
+                roleBadgeLabel.setStyle(baseStyle + " -fx-background-color: #D1FAE5; -fx-text-fill: #065F46;");
+                break;
+            default:
+                roleBadgeLabel.setStyle(baseStyle + " -fx-background-color: #FEF3C7; -fx-text-fill: #92400E;");
+                break;
+        }
+    }
+
+    /**
+     * Hides navigation buttons for Guest users.
+     * Subclasses can override to hide additional elements,
+     * calling super.applyRoleRestrictions() first.
+     */
+    protected void applyRoleRestrictions() {
+        User currentUser = SessionManager.getCurrentUser();
+        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
+            if (navInventory != null) {
+                navInventory.setVisible(false);
+                navInventory.setManaged(false);
+            }
+            if (navSuppliers != null) {
+                navSuppliers.setVisible(false);
+                navSuppliers.setManaged(false);
+            }
+            if (navPurchaseOrders != null) {
+                navPurchaseOrders.setVisible(false);
+                navPurchaseOrders.setManaged(false);
+            }
+        }
+    }
+
+    /**
+     * Validates an email address by checking it contains '@' and '.'
+     * in the correct positions. Static so it can be reused from any controller.
+     */
+    protected static boolean isValidEmail(String email) {
+        return email != null && !email.isEmpty()
+                && email.contains("@") && email.contains(".")
+                && email.indexOf("@") >= 1
+                && email.lastIndexOf(".") > email.indexOf("@") + 1;
+    }
+
     // ── Shared navigation methods (called from FXML onAction bindings) ──
 
-    // Clears the user session and navigates back to the login screen
+    // Confirms logout, clears the session, and navigates to login
     @FXML
     protected void handleLogout() throws IOException {
-        SessionManager.clearSession();
-        navigateTo("/com/cts/javasimsfx/login-view.fxml", "SIMS - Login");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirm Logout");
+        alert.setHeaderText(null);
+        alert.setContentText("Are you sure you want to logout?");
+        alert.showAndWait();
+
+        if (alert.getResult() == ButtonType.OK) {
+            SessionManager.clearSession();
+            navigateTo("/com/cts/javasimsfx/login-view.fxml", "SIMS - Login");
+        }
     }
 
     // Navigates to the dashboard screen

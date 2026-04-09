@@ -105,15 +105,6 @@ public class SuppliersController extends BaseController implements Initializable
     @FXML
     private Label currentUserLabel;
 
-    @FXML
-    private Button navInventory;
-
-    @FXML
-    private Button navSuppliers;
-
-    @FXML
-    private Button navPurchaseOrders;
-
     private ObservableList<Supplier> supplierList = FXCollections.observableArrayList();
     private SupplierDAO supplierDAO = new SupplierDAO();
     private Supplier selectedSupplier = null;
@@ -122,6 +113,7 @@ public class SuppliersController extends BaseController implements Initializable
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         printPageInfo();
+        updateRoleBadge();
         applyRoleRestrictions();
         // 1. Set current user label
         if (SessionManager.getCurrentUser() != null) {
@@ -171,19 +163,6 @@ public class SuppliersController extends BaseController implements Initializable
 
         // 7. Load suppliers
         loadSuppliers();
-    }
-
-    // Hides supplier features for Guest role users
-    private void applyRoleRestrictions() {
-        User currentUser = SessionManager.getCurrentUser();
-        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
-            navInventory.setVisible(false);
-            navInventory.setManaged(false);
-            navSuppliers.setVisible(false);
-            navSuppliers.setManaged(false);
-            navPurchaseOrders.setVisible(false);
-            navPurchaseOrders.setManaged(false);
-        }
     }
 
     // Fetches all suppliers from the database and refreshes the table

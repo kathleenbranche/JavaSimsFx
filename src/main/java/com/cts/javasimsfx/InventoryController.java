@@ -56,9 +56,6 @@ public class InventoryController extends BaseController implements Initializable
     private ComboBox<String> conditionFilter;
 
     @FXML
-    private Button scanBarcodeBtn;
-
-    @FXML
     private Button addItemBtn;
 
     @FXML
@@ -80,9 +77,6 @@ public class InventoryController extends BaseController implements Initializable
     private TableColumn<Item, String> colCondition;
 
     @FXML
-    private TableColumn<Item, String> colBarcode;
-
-    @FXML
     private TableColumn<Item, String> colSupplier;
 
     @FXML
@@ -91,14 +85,17 @@ public class InventoryController extends BaseController implements Initializable
     @FXML
     private Label statusLabel;
 
-    @FXML
-    private Button navInventory;
-
-    @FXML
-    private Button navSuppliers;
-
-    @FXML
-    private Button navPurchaseOrders;
+    // Hides add item button and actions column for Guest users
+    @Override
+    protected void applyRoleRestrictions() {
+        super.applyRoleRestrictions();
+        User currentUser = SessionManager.getCurrentUser();
+        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
+            addItemBtn.setVisible(false);
+            addItemBtn.setManaged(false);
+            colActions.setVisible(false);
+        }
+    }
 
     private ObservableList<Item> itemList = FXCollections.observableArrayList();
     private ItemDAO itemDAO = new ItemDAO();
@@ -107,6 +104,7 @@ public class InventoryController extends BaseController implements Initializable
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         printPageInfo();
+        updateRoleBadge();
         applyRoleRestrictions();
         // 1. Set up table columns
         inventoryTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -115,7 +113,6 @@ public class InventoryController extends BaseController implements Initializable
         colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         colLocation.setCellValueFactory(new PropertyValueFactory<>("locationName"));
         colCondition.setCellValueFactory(new PropertyValueFactory<>("itemCondition"));
-        colBarcode.setCellValueFactory(new PropertyValueFactory<>("barcode"));
         colSupplier.setCellValueFactory(new PropertyValueFactory<>("supplierName"));
 
         // 2. Actions column with Edit and Delete buttons
@@ -264,19 +261,6 @@ public class InventoryController extends BaseController implements Initializable
         loadItems();
     }
 
-    // Hides inventory features for Guest role users
-    private void applyRoleRestrictions() {
-        User currentUser = SessionManager.getCurrentUser();
-        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
-            navInventory.setVisible(false);
-            navInventory.setManaged(false);
-            navSuppliers.setVisible(false);
-            navSuppliers.setManaged(false);
-            navPurchaseOrders.setVisible(false);
-            navPurchaseOrders.setManaged(false);
-        }
-    }
-
     // Fetches all items from the database and refreshes the table
     private void loadItems() {
         itemList.clear();
@@ -296,8 +280,7 @@ public class InventoryController extends BaseController implements Initializable
             boolean matchesSearch = true;
             if (!search.isEmpty()) {
                 String name = item.getItemName() != null ? item.getItemName().toLowerCase() : "";
-                String barcode = item.getBarcode() != null ? item.getBarcode().toLowerCase() : "";
-                matchesSearch = name.contains(search) || barcode.contains(search);
+                matchesSearch = name.contains(search);
             }
 
             boolean matchesCategory = true;
@@ -384,32 +367,6 @@ public class InventoryController extends BaseController implements Initializable
                 success.showAndWait();
             }
         }
-    }
-
-    // Opens a dialog to search for an item by barcode
-    @FXML
-    private void handleScanBarcode() {
-        Stage dialog = new Stage();
-        dialog.setTitle("Scan Barcode");
-        javafx.scene.layout.VBox vbox = new javafx.scene.layout.VBox(12);
-        vbox.setStyle("-fx-padding: 20;");
-        javafx.scene.control.Label prompt = new javafx.scene.control.Label("Enter or scan barcode:");
-        javafx.scene.control.TextField barcodeField = new javafx.scene.control.TextField();
-        barcodeField.setPromptText("Barcode");
-        javafx.scene.control.Button okBtn = new javafx.scene.control.Button("OK");
-        javafx.scene.control.Button cancelBtn = new javafx.scene.control.Button("Cancel");
-        HBox buttons = new HBox(10, okBtn, cancelBtn);
-        vbox.getChildren().addAll(prompt, barcodeField, buttons);
-        dialog.setScene(new Scene(vbox, 300, 150));
-        okBtn.setOnAction(e -> {
-            String result = barcodeField.getText().trim();
-            if (!result.isEmpty()) {
-                searchField.setText(result);
-            }
-            dialog.close();
-        });
-        cancelBtn.setOnAction(e -> dialog.close());
-        dialog.showAndWait();
     }
 
 }

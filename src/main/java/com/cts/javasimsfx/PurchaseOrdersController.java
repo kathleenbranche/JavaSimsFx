@@ -123,15 +123,6 @@ public class PurchaseOrdersController extends BaseController implements Initiali
     @FXML
     private Label sidebarUserRole;
 
-    @FXML
-    private Button navInventory;
-
-    @FXML
-    private Button navSuppliers;
-
-    @FXML
-    private Button navPurchaseOrders;
-
     private ObservableList<PurchaseOrder> orderList = FXCollections.observableArrayList();
     private PurchaseOrderDAO orderDAO = new PurchaseOrderDAO();
     private PurchaseOrder selectedOrder = null;
@@ -140,6 +131,7 @@ public class PurchaseOrdersController extends BaseController implements Initiali
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         printPageInfo();
+        updateRoleBadge();
         applyRoleRestrictions();
         // 1-2. Set sidebar user info
         if (SessionManager.getCurrentUser() != null) {
@@ -210,19 +202,6 @@ public class PurchaseOrdersController extends BaseController implements Initiali
 
         // 10. Load orders
         loadOrders();
-    }
-
-    // Configures UI visibility based on user role
-    private void applyRoleRestrictions() {
-        User currentUser = SessionManager.getCurrentUser();
-        if (currentUser != null && "Guest".equals(currentUser.getRole())) {
-            navInventory.setVisible(false);
-            navInventory.setManaged(false);
-            navSuppliers.setVisible(false);
-            navSuppliers.setManaged(false);
-            navPurchaseOrders.setVisible(false);
-            navPurchaseOrders.setManaged(false);
-        }
     }
 
     // Fetches all purchase orders from the database
