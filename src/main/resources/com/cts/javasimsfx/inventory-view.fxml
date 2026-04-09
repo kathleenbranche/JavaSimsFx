@@ -91,6 +91,11 @@
       <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 24 0 24;">
          <children>
             <Label maxWidth="1.7976931348623157E308" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" text="Inventory" HBox.hgrow="ALWAYS" />
+            <Label fx:id="roleBadgeLabel" text="Role" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12 4 12; -fx-background-radius: 12; -fx-background-color: #DBEAFE; -fx-text-fill: #1565C0;">
+               <HBox.margin>
+                  <Insets right="12" />
+               </HBox.margin>
+            </Label>
             <Label onMouseClicked="#handleLogout" style="-fx-font-size: 13px; -fx-text-fill: #6B7280; -fx-cursor: hand;" text="Logout">
                <HBox.margin>
                   <Insets right="12" />
@@ -105,10 +110,9 @@
          <children>
             <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: white; -fx-padding: 12 16 12 16; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0;">
                <children>
-                  <TextField fx:id="searchField" prefHeight="36.0" prefWidth="320.0" promptText="🔍  Search by name, barcode..." style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="searchField" prefHeight="36.0" prefWidth="320.0" promptText="Search by name..." style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;" HBox.hgrow="ALWAYS" />
                   <ComboBox fx:id="categoryFilter" prefHeight="36.0" prefWidth="160.0" promptText="All Categories" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
                   <ComboBox fx:id="conditionFilter" prefHeight="36.0" prefWidth="150.0" promptText="Any Condition" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
-                  <Button fx:id="scanBarcodeBtn" mnemonicParsing="false" onAction="#handleScanBarcode" prefHeight="36.0" style="-fx-background-color: white; -fx-text-fill: #1565C0; -fx-font-size: 13px; -fx-font-weight: bold; -fx-border-color: #1565C0; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" text="⬛ Scan Barcode" />
                   <Button fx:id="addItemBtn" mnemonicParsing="false" onAction="#handleAddItem" prefHeight="36.0" style="-fx-background-color: #1565C0; -fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 0 16 0 16; -fx-cursor: hand;" text="+ Add Item" />
                </children>
             </HBox>
@@ -119,7 +123,6 @@
                   <TableColumn fx:id="colQuantity" prefWidth="90.0" text="QUANTITY" />
                   <TableColumn fx:id="colLocation" prefWidth="120.0" text="LOCATION" />
                   <TableColumn fx:id="colCondition" prefWidth="110.0" text="CONDITION" />
-                  <TableColumn fx:id="colBarcode" prefWidth="100.0" text="BARCODE" />
                   <TableColumn fx:id="colSupplier" prefWidth="130.0" text="SUPPLIER" />
                   <TableColumn fx:id="colActions" minWidth="90.0" maxWidth="110.0" prefWidth="100.0" text="ACTIONS" />
                </columns>

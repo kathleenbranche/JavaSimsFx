@@ -88,6 +88,7 @@ public class NewPurchaseOrderController extends BaseController implements Initia
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         printPageInfo();
+        updateRoleBadge();
         // 1-2. Set user info
         if (SessionManager.getCurrentUser() != null) {
             headerUserName.setText(SessionManager.getCurrentUser().getFullName());

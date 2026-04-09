@@ -157,6 +157,66 @@ public class PurchaseOrderDAO {
         return false;
     }
 
+    // Returns the count of orders with Pending status
+    public int getPendingOrderCount() {
+        String sql = "SELECT COUNT(*) FROM purchase_orders WHERE status = 'Pending'";
+
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+        }
+
+        return 0;
+    }
+
+    // Returns the most recent orders as DashboardRow objects
+    public ArrayList<DashboardRow> getRecentOrders(int limit) {
+        ArrayList<DashboardRow> orders = new ArrayList<>();
+        String sql = "SELECT po.order_id, s.supplier_name, po.order_date, po.status " +
+                "FROM purchase_orders po " +
+                "JOIN suppliers s ON po.supplier_id = s.supplier_id " +
+                "ORDER BY po.order_date DESC LIMIT ?";
+
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
+            ps.setInt(1, limit);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                orders.add(new DashboardRow(
+                        "#PO-" + rs.getInt("order_id"),
+                        rs.getString("supplier_name"),
+                        rs.getString("order_date"),
+                        rs.getString("status"),
+                        ""));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+        }
+
+        return orders;
+    }
+
     private PurchaseOrder mapResultSet(ResultSet rs) throws SQLException {
         PurchaseOrder order = new PurchaseOrder();
         order.setOrderId(rs.getInt("order_id"));

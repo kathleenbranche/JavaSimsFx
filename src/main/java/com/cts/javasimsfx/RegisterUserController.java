@@ -97,8 +97,7 @@ public class RegisterUserController implements Initializable {
             valid = false;
         }
 
-        if (email.isEmpty() || !email.contains("@") || !email.contains(".")
-                || email.indexOf("@") < 1 || email.lastIndexOf(".") <= email.indexOf("@") + 1) {
+        if (!BaseController.isValidEmail(email)) {
             showError(emailError);
             valid = false;
         }

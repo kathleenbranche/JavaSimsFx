@@ -91,6 +91,11 @@
       <HBox alignment="CENTER_LEFT" prefHeight="60.0" style="-fx-background-color: white; -fx-border-color: #E5E7EB; -fx-border-width: 0 0 1 0; -fx-padding: 0 24 0 24;">
          <children>
             <Label text="New Purchase Order" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+            <Label fx:id="roleBadgeLabel" text="Role" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-padding: 4 12 4 12; -fx-background-radius: 12; -fx-background-color: #DBEAFE; -fx-text-fill: #1565C0;">
+               <HBox.margin>
+                  <Insets right="12" />
+               </HBox.margin>
+            </Label>
             <VBox alignment="CENTER_RIGHT" spacing="2">
                <children>
                   <Label fx:id="headerUserName" text="J. Thompson" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;" />

@@ -51,9 +51,6 @@ public class AddEditItemController implements Initializable {
     private TextField quantityField;
 
     @FXML
-    private TextField barcodeField;
-
-    @FXML
     private ComboBox<String> conditionCombo;
 
     @FXML
@@ -108,7 +105,6 @@ public class AddEditItemController implements Initializable {
             quantityField.setText(String.valueOf(item.getQuantity()));
             thresholdField.setText(String.valueOf(item.getLowStockThreshold()));
             conditionCombo.setValue(item.getItemCondition());
-            barcodeField.setText(item.getBarcode() != null ? item.getBarcode() : "");
             descriptionArea.setText(item.getDescription() != null ? item.getDescription() : "");
         }
     }
@@ -152,7 +148,6 @@ public class AddEditItemController implements Initializable {
         item.setQuantity(qty);
         item.setLowStockThreshold(threshold);
         item.setItemCondition(condition);
-        item.setBarcode(barcodeField.getText().trim());
         item.setCategoryId(lookupCategoryId(category));
         item.setLocationId(lookupLocationId(location));
 

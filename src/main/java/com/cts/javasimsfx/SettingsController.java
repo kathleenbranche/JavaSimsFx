@@ -17,10 +17,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 /**
@@ -89,22 +86,16 @@ public class SettingsController extends BaseController implements Initializable 
     @FXML
     private VBox systemPreferencesSection;
 
-    @FXML
-    private Button navInventory;
-
-    @FXML
-    private Button navSuppliers;
-
-    @FXML
-    private Button navPurchaseOrders;
-
     private User currentUser;
     private boolean editMode = false;
+    private UserDAO userDAO = new UserDAO();
+    private ItemDAO itemDAO = new ItemDAO();
 
     // Loads user profile, categories, locations, and role settings
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         printPageInfo();
+        updateRoleBadge();
         applyRoleRestrictions();
         currentUser = SessionManager.getCurrentUser();
 
@@ -118,16 +109,12 @@ public class SettingsController extends BaseController implements Initializable 
         loadLocations();
     }
 
-    // Hides system preferences for non-Admin users
-    private void applyRoleRestrictions() {
+    // Hides navigation and system preferences for Guest users
+    @Override
+    protected void applyRoleRestrictions() {
+        super.applyRoleRestrictions();
         User currentUser = SessionManager.getCurrentUser();
         if (currentUser != null && "Guest".equals(currentUser.getRole())) {
-            navInventory.setVisible(false);
-            navInventory.setManaged(false);
-            navSuppliers.setVisible(false);
-            navSuppliers.setManaged(false);
-            navPurchaseOrders.setVisible(false);
-            navPurchaseOrders.setManaged(false);
             systemPreferencesSection.setVisible(false);
             systemPreferencesSection.setManaged(false);
         }
@@ -136,52 +123,22 @@ public class SettingsController extends BaseController implements Initializable 
     // Fetches categories from the database and displays as chips
     private void loadCategories() {
         categoriesFlowPane.getChildren().clear();
-        String sql = "SELECT category_id, category_name FROM categories ORDER BY category_name ASC";
-
-        Connection conn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-        try {
-            conn = DatabaseConnection.getConnection();
-            ps = conn.prepareStatement(sql);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                int catId = rs.getInt("category_id");
-                String catName = rs.getString("category_name");
-                categoriesFlowPane.getChildren().add(createChip(catName, "category", catId, catName));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
-            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+        ArrayList<String[]> categories = itemDAO.getAllCategoryPairs();
+        for (String[] cat : categories) {
+            int catId = Integer.parseInt(cat[0]);
+            String catName = cat[1];
+            categoriesFlowPane.getChildren().add(createChip(catName, "category", catId, catName));
         }
     }
 
     // Fetches locations from the database and displays as chips
     private void loadLocations() {
         locationsFlowPane.getChildren().clear();
-        String sql = "SELECT location_id, location_name FROM locations ORDER BY location_name ASC";
-
-        Connection conn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-        try {
-            conn = DatabaseConnection.getConnection();
-            ps = conn.prepareStatement(sql);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                int locId = rs.getInt("location_id");
-                String locName = rs.getString("location_name");
-                locationsFlowPane.getChildren().add(createChip(locName, "location", locId, locName));
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
-            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+        ArrayList<String[]> locations = itemDAO.getAllLocationPairs();
+        for (String[] loc : locations) {
+            int locId = Integer.parseInt(loc[0]);
+            String locName = loc[1];
+            locationsFlowPane.getChildren().add(createChip(locName, "location", locId, locName));
         }
     }
 
@@ -233,47 +190,29 @@ public class SettingsController extends BaseController implements Initializable 
             return;
         }
 
-        if (newEmail.isEmpty() || !newEmail.contains("@") || !newEmail.contains(".")
-                || newEmail.indexOf("@") < 1 || newEmail.lastIndexOf(".") <= newEmail.indexOf("@") + 1) {
+        if (!isValidEmail(newEmail)) {
             showAlert(Alert.AlertType.ERROR, "Validation Error", "Please enter a valid email address.");
             return;
         }
 
-        String sql = "UPDATE users SET full_name = ?, email = ? WHERE user_id = ?";
+        if (userDAO.updateProfile(currentUser.getUserId(), newName, newEmail)) {
+            currentUser.setFullName(newName);
+            currentUser.setEmail(newEmail);
+            SessionManager.setCurrentUser(currentUser);
 
-        Connection conn = null;
-        PreparedStatement ps = null;
-        try {
-            conn = DatabaseConnection.getConnection();
-            ps = conn.prepareStatement(sql);
-            ps.setString(1, newName);
-            ps.setString(2, newEmail);
-            ps.setInt(3, currentUser.getUserId());
+            showAlert(Alert.AlertType.INFORMATION, "Success", "Profile updated successfully.");
 
-            if (ps.executeUpdate() > 0) {
-                currentUser.setFullName(newName);
-                currentUser.setEmail(newEmail);
-                SessionManager.setCurrentUser(currentUser);
-
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Profile updated successfully.");
-
-                // Reset to read-only
-                fullNameField.setEditable(false);
-                emailField.setEditable(false);
-                String readOnlyStyle = "-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;";
-                fullNameField.setStyle(readOnlyStyle);
-                emailField.setStyle(readOnlyStyle);
-                saveProfileBtn.setVisible(false);
-                saveProfileBtn.setManaged(false);
-                editProfileLink.setVisible(true);
-                editProfileLink.setManaged(true);
-                editMode = false;
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+            // Reset to read-only
+            fullNameField.setEditable(false);
+            emailField.setEditable(false);
+            String readOnlyStyle = "-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 8 12 8 12; -fx-font-size: 13px;";
+            fullNameField.setStyle(readOnlyStyle);
+            emailField.setStyle(readOnlyStyle);
+            saveProfileBtn.setVisible(false);
+            saveProfileBtn.setManaged(false);
+            editProfileLink.setVisible(true);
+            editProfileLink.setManaged(true);
+            editMode = false;
         }
     }
 
@@ -304,39 +243,17 @@ public class SettingsController extends BaseController implements Initializable 
         }
 
         // Verify current password
-        Connection conn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-        try {
-            conn = DatabaseConnection.getConnection();
-            ps = conn.prepareStatement("SELECT user_id FROM users WHERE user_id = ? AND password = ?");
-            ps.setInt(1, currentUser.getUserId());
-            ps.setString(2, current);
-            rs = ps.executeQuery();
-            if (!rs.next()) {
-                showAlert(Alert.AlertType.ERROR, "Error", "Current password is incorrect.");
-                return;
-            }
-            rs.close();
-            ps.close();
+        if (!userDAO.verifyPassword(currentUser.getUserId(), current)) {
+            showAlert(Alert.AlertType.ERROR, "Error", "Current password is incorrect.");
+            return;
+        }
 
-            // Update password
-            ps = conn.prepareStatement("UPDATE users SET password = ? WHERE user_id = ?");
-            ps.setString(1, newPass);
-            ps.setInt(2, currentUser.getUserId());
-            if (ps.executeUpdate() > 0) {
-                showAlert(Alert.AlertType.INFORMATION, "Success", "Password updated successfully.");
-                currentPasswordField.clear();
-                newPasswordField.clear();
-                confirmNewPasswordField.clear();
-            }
-            ps.close();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        } finally {
-            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
-            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+        // Update password
+        if (userDAO.updatePassword(currentUser.getUserId(), newPass)) {
+            showAlert(Alert.AlertType.INFORMATION, "Success", "Password updated successfully.");
+            currentPasswordField.clear();
+            newPasswordField.clear();
+            confirmNewPasswordField.clear();
         }
     }
 
@@ -362,22 +279,11 @@ public class SettingsController extends BaseController implements Initializable 
                 showAlert(Alert.AlertType.ERROR, "Validation Error", "Category name cannot be empty.");
                 return;
             }
-            String sql = "INSERT INTO categories (category_name) VALUES (?)";
-            Connection conn = null;
-            PreparedStatement ps = null;
-            try {
-                conn = DatabaseConnection.getConnection();
-                ps = conn.prepareStatement(sql);
-                ps.setString(1, name);
-                ps.executeUpdate();
+            if (itemDAO.addCategory(name)) {
                 loadCategories();
                 showAlert(Alert.AlertType.INFORMATION, "Success", "Category added successfully.");
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+            } else {
                 showAlert(Alert.AlertType.ERROR, "Error", "Failed to add category.");
-            } finally {
-                if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-                if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
             }
             dialog.close();
         });
@@ -394,21 +300,8 @@ public class SettingsController extends BaseController implements Initializable 
 
         alert.showAndWait();
         if (alert.getResult() == ButtonType.OK) {
-            String sql = "DELETE FROM categories WHERE category_id = ?";
-            Connection conn = null;
-            PreparedStatement ps = null;
-            try {
-                conn = DatabaseConnection.getConnection();
-                ps = conn.prepareStatement(sql);
-                ps.setInt(1, categoryId);
-                ps.executeUpdate();
-                loadCategories();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            } finally {
-                if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-                if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
-            }
+            itemDAO.deleteCategory(categoryId);
+            loadCategories();
         }
     }
 
@@ -434,22 +327,11 @@ public class SettingsController extends BaseController implements Initializable 
                 showAlert(Alert.AlertType.ERROR, "Validation Error", "Location name cannot be empty.");
                 return;
             }
-            String sql = "INSERT INTO locations (location_name) VALUES (?)";
-            Connection conn = null;
-            PreparedStatement ps = null;
-            try {
-                conn = DatabaseConnection.getConnection();
-                ps = conn.prepareStatement(sql);
-                ps.setString(1, name);
-                ps.executeUpdate();
+            if (itemDAO.addLocation(name)) {
                 loadLocations();
                 showAlert(Alert.AlertType.INFORMATION, "Success", "Location added successfully.");
-            } catch (SQLException ex) {
-                ex.printStackTrace();
+            } else {
                 showAlert(Alert.AlertType.ERROR, "Error", "Failed to add location.");
-            } finally {
-                if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-                if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
             }
             dialog.close();
         });
@@ -466,21 +348,8 @@ public class SettingsController extends BaseController implements Initializable 
 
         alert.showAndWait();
         if (alert.getResult() == ButtonType.OK) {
-            String sql = "DELETE FROM locations WHERE location_id = ?";
-            Connection conn = null;
-            PreparedStatement ps = null;
-            try {
-                conn = DatabaseConnection.getConnection();
-                ps = conn.prepareStatement(sql);
-                ps.setInt(1, locationId);
-                ps.executeUpdate();
-                loadLocations();
-            } catch (SQLException e) {
-                e.printStackTrace();
-            } finally {
-                if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-                if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
-            }
+            itemDAO.deleteLocation(locationId);
+            loadLocations();
         }
     }
 

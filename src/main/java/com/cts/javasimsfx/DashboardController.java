@@ -7,6 +7,7 @@ import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -18,10 +19,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 /**
@@ -80,156 +78,85 @@ public class DashboardController extends BaseController implements Initializable
     private Button logoutBtn;
 
     @FXML
-    private Button navInventory;
-
-    @FXML
-    private Button navSuppliers;
-
-    @FXML
-    private Button navPurchaseOrders;
-
-    @FXML
     private HBox quickActionsRow;
 
     // Initializes the dashboard and loads all summary data
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         printPageInfo();
+        updateRoleBadge();
         loadDashboardData();
         applyRoleRestrictions();
     }
 
-    // Hides navigation options for Guest role users
-    private void applyRoleRestrictions() {
+    // Hides navigation and quick actions for Guest role users
+    @Override
+    protected void applyRoleRestrictions() {
+        super.applyRoleRestrictions();
         User currentUser = SessionManager.getCurrentUser();
         if (currentUser != null && "Guest".equals(currentUser.getRole())) {
-            navInventory.setVisible(false);
-            navInventory.setManaged(false);
-            navSuppliers.setVisible(false);
-            navSuppliers.setManaged(false);
-            navPurchaseOrders.setVisible(false);
-            navPurchaseOrders.setManaged(false);
             quickActionsRow.setVisible(false);
             quickActionsRow.setManaged(false);
         }
     }
 
-    // Queries the database to populate all dashboard widgets
+    // Loads all dashboard widgets using DAO methods
     private void loadDashboardData() {
-        Connection conn = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
-        try {
-            conn = DatabaseConnection.getConnection();
+        ItemDAO itemDAO = new ItemDAO();
+        SupplierDAO supplierDAO = new SupplierDAO();
+        PurchaseOrderDAO orderDAO = new PurchaseOrderDAO();
 
-            // Total Items
-            ps = conn.prepareStatement("SELECT COUNT(*) FROM items");
-            rs = ps.executeQuery();
-            if (rs.next()) {
-                totalItemsLabel.setText(String.valueOf(rs.getInt(1)));
-            }
-            rs.close();
-            ps.close();
+        // Summary statistics
+        totalItemsLabel.setText(String.valueOf(itemDAO.getItemCount()));
+        lowStockLabel.setText(String.valueOf(itemDAO.getLowStockCount()));
+        totalSuppliersLabel.setText(String.valueOf(supplierDAO.getSupplierCount()));
+        pendingOrdersLabel.setText(String.valueOf(orderDAO.getPendingOrderCount()));
 
-            // Low Stock Items
-            ps = conn.prepareStatement("SELECT COUNT(*) FROM items WHERE quantity < low_stock_threshold");
-            rs = ps.executeQuery();
-            if (rs.next()) {
-                lowStockLabel.setText(String.valueOf(rs.getInt(1)));
-            }
-            rs.close();
-            ps.close();
+        // Low stock alerts list
+        lowStockContainer.getChildren().clear();
+        ArrayList<String[]> alerts = itemDAO.getLowStockAlerts(5);
+        for (String[] alert : alerts) {
+            String itemName = alert[0];
+            int itemId = Integer.parseInt(alert[1]);
+            int quantity = Integer.parseInt(alert[2]);
+            int threshold = Integer.parseInt(alert[3]);
 
-            // Total Suppliers
-            ps = conn.prepareStatement("SELECT COUNT(*) FROM suppliers");
-            rs = ps.executeQuery();
-            if (rs.next()) {
-                totalSuppliersLabel.setText(String.valueOf(rs.getInt(1)));
-            }
-            rs.close();
-            ps.close();
+            HBox row = new HBox();
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.setSpacing(12);
+            row.setPadding(new Insets(8, 0, 8, 0));
+            row.setStyle("-fx-border-color: #F3F4F6; -fx-border-width: 0 0 1 0;");
 
-            // Pending Orders
-            ps = conn.prepareStatement("SELECT COUNT(*) FROM purchase_orders WHERE status = 'Pending'");
-            rs = ps.executeQuery();
-            if (rs.next()) {
-                pendingOrdersLabel.setText(String.valueOf(rs.getInt(1)));
-            }
-            rs.close();
-            ps.close();
+            VBox nameBox = new VBox(2);
+            Label nameLabel = new Label(itemName);
+            nameLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
+            Label idLabel = new Label("ID: " + itemId);
+            idLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #9CA3AF;");
+            nameBox.getChildren().addAll(nameLabel, idLabel);
 
-            // Low Stock Alerts list
-            ps = conn.prepareStatement("SELECT item_name, item_id, quantity, low_stock_threshold FROM items " +
-                    "WHERE quantity < low_stock_threshold ORDER BY quantity ASC LIMIT 5");
-            rs = ps.executeQuery();
-            lowStockContainer.getChildren().clear();
-            while (rs.next()) {
-                String itemName = rs.getString("item_name");
-                int itemId = rs.getInt("item_id");
-                int quantity = rs.getInt("quantity");
-                int threshold = rs.getInt("low_stock_threshold");
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, Priority.ALWAYS);
 
-                HBox row = new HBox();
-                row.setAlignment(Pos.CENTER_LEFT);
-                row.setSpacing(12);
-                row.setPadding(new Insets(8, 0, 8, 0));
-                row.setStyle("-fx-border-color: #F3F4F6; -fx-border-width: 0 0 1 0;");
+            Label qtyLabel = new Label(quantity + " / " + threshold);
+            qtyLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #DC2626;");
 
-                VBox nameBox = new VBox(2);
-                Label nameLabel = new Label(itemName);
-                nameLabel.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1a1a1a;");
-                Label idLabel = new Label("ID: " + itemId);
-                idLabel.setStyle("-fx-font-size: 11px; -fx-text-fill: #9CA3AF;");
-                nameBox.getChildren().addAll(nameLabel, idLabel);
+            Label badge = new Label("LOW STOCK");
+            badge.setStyle("-fx-background-color: #FEF3C7; -fx-text-fill: #D97706; " +
+                    "-fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 8 4 8; " +
+                    "-fx-background-radius: 4;");
 
-                Region spacer = new Region();
-                HBox.setHgrow(spacer, Priority.ALWAYS);
-
-                Label qtyLabel = new Label(quantity + " / " + threshold);
-                qtyLabel.setStyle("-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #DC2626;");
-
-                Label badge = new Label("LOW STOCK");
-                badge.setStyle("-fx-background-color: #FEF3C7; -fx-text-fill: #D97706; " +
-                        "-fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 4 8 4 8; " +
-                        "-fx-background-radius: 4;");
-
-                row.getChildren().addAll(nameBox, spacer, qtyLabel, badge);
-                lowStockContainer.getChildren().add(row);
-            }
-            rs.close();
-            ps.close();
-
-            // Recent Purchase Orders
-            colOrderId.setCellValueFactory(new PropertyValueFactory<>("orderId"));
-            colSupplier.setCellValueFactory(new PropertyValueFactory<>("supplier"));
-            colDate.setCellValueFactory(new PropertyValueFactory<>("date"));
-            colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
-
-            ObservableList<DashboardRow> orderData = FXCollections.observableArrayList();
-
-            ps = conn.prepareStatement("SELECT po.order_id, s.supplier_name, po.order_date, po.status " +
-                    "FROM purchase_orders po " +
-                    "JOIN suppliers s ON po.supplier_id = s.supplier_id " +
-                    "ORDER BY po.order_date DESC LIMIT 5");
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                orderData.add(new DashboardRow("#PO-" + rs.getInt("order_id"), rs.getString("supplier_name"),
-                        rs.getString("order_date"), rs.getString("status"), ""));
-            }
-            rs.close();
-            ps.close();
-
-            recentOrdersTable.setItems(orderData);
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            showAlert(javafx.scene.control.Alert.AlertType.ERROR, "Database Error",
-                    "Failed to load dashboard data. Please check your database connection.");
-        } finally {
-            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
-            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
-            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+            row.getChildren().addAll(nameBox, spacer, qtyLabel, badge);
+            lowStockContainer.getChildren().add(row);
         }
+
+        // Recent purchase orders table
+        colOrderId.setCellValueFactory(new PropertyValueFactory<>("orderId"));
+        colSupplier.setCellValueFactory(new PropertyValueFactory<>("supplier"));
+        colDate.setCellValueFactory(new PropertyValueFactory<>("date"));
+        colStatus.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        ArrayList<DashboardRow> recentOrders = orderDAO.getRecentOrders(5);
+        recentOrdersTable.setItems(FXCollections.observableArrayList(recentOrders));
     }
 
 }

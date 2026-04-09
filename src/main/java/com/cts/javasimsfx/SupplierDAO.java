@@ -166,6 +166,31 @@ public class SupplierDAO {
         return items;
     }
 
+    // Returns the total number of suppliers in the database
+    public int getSupplierCount() {
+        String sql = "SELECT COUNT(*) FROM suppliers";
+
+        Connection conn = null;
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        try {
+            conn = DatabaseConnection.getConnection();
+            ps = conn.prepareStatement(sql);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            if (rs != null) { try { rs.close(); } catch (SQLException ignored) {} }
+            if (ps != null) { try { ps.close(); } catch (SQLException ignored) {} }
+            if (conn != null) { try { conn.close(); } catch (SQLException ignored) {} }
+        }
+
+        return 0;
+    }
+
     private Supplier mapResultSet(ResultSet rs) throws SQLException {
         Supplier supplier = new Supplier();
         supplier.setSupplierId(rs.getInt("supplier_id"));

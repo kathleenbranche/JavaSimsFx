@@ -70,7 +70,7 @@
                      <ComboBox fx:id="supplierCombo" maxWidth="1.7976931348623157E308" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
                   </children>
                </VBox>
-               <!-- Row 2: Quantity / Barcode -->
+               <!-- Row 2: Quantity / Condition -->
                <VBox GridPane.columnIndex="0" GridPane.rowIndex="2">
                   <children>
                      <Label text="QUANTITY*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
@@ -83,17 +83,6 @@
                </VBox>
                <VBox GridPane.columnIndex="1" GridPane.rowIndex="2">
                   <children>
-                     <Label text="BARCODE" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
-                        <VBox.margin>
-                           <Insets bottom="6" />
-                        </VBox.margin>
-                     </Label>
-                     <TextField fx:id="barcodeField" prefWidth="260.0" promptText="⬛ BC-001" style="-fx-background-color: #F5F5F5; -fx-background-radius: 6; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-padding: 10 12 10 12; -fx-font-size: 13px;" />
-                  </children>
-               </VBox>
-               <!-- Row 3: Condition / Low Stock Threshold -->
-               <VBox GridPane.columnIndex="0" GridPane.rowIndex="3">
-                  <children>
                      <Label text="CONDITION*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
                         <VBox.margin>
                            <Insets bottom="6" />
@@ -102,7 +91,8 @@
                      <ComboBox fx:id="conditionCombo" maxWidth="1.7976931348623157E308" prefWidth="260.0" style="-fx-background-color: #F5F5F5; -fx-border-color: #E0E0E0; -fx-border-radius: 6; -fx-font-size: 13px;" />
                   </children>
                </VBox>
-               <VBox GridPane.columnIndex="1" GridPane.rowIndex="3">
+               <!-- Row 3: Low Stock Threshold -->
+               <VBox GridPane.columnIndex="0" GridPane.rowIndex="3">
                   <children>
                      <Label text="LOW STOCK THRESHOLD*" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #444444;">
                         <VBox.margin>

@@ -8,7 +8,6 @@ public class Item {
     private int quantity;
     private int lowStockThreshold;
     private String itemCondition;
-    private String barcode;
     private int categoryId;
     private String categoryName;
     private int locationId;
@@ -23,7 +22,7 @@ public class Item {
     }
 
     public Item(int itemId, String itemName, String description, int quantity,
-                int lowStockThreshold, String itemCondition, String barcode,
+                int lowStockThreshold, String itemCondition,
                 int categoryId, String categoryName, int locationId,
                 String locationName, int supplierId, String supplierName,
                 int addedBy, String createdAt, String updatedAt) {
@@ -33,7 +32,6 @@ public class Item {
         this.quantity = quantity;
         this.lowStockThreshold = lowStockThreshold;
         this.itemCondition = itemCondition;
-        this.barcode = barcode;
         this.categoryId = categoryId;
         this.categoryName = categoryName;
         this.locationId = locationId;
@@ -91,14 +89,6 @@ public class Item {
 
     public void setItemCondition(String itemCondition) {
         this.itemCondition = itemCondition;
-    }
-
-    public String getBarcode() {
-        return barcode;
-    }
-
-    public void setBarcode(String barcode) {
-        this.barcode = barcode;
     }
 
     public int getCategoryId() {
